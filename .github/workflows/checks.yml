@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   checks:
-    uses: open-eid/.github/.github/workflows/checks.yml@fcc10a5288079edae6cf554759e675a8bf66d5d6 # master
+    uses: open-eid/.github/.github/workflows/checks.yml@504ccb0f68edfeeb2eaea849ade919cdb20e41aa # master
     with:
       # Qt Linguist translations share the .ts extension with TypeScript
       exclude: '^client/translations/.*\.ts$'
