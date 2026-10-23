@@ -81,6 +81,11 @@ jobs:
       matrix:
         container: ['22.04', '24.04', '26.04', '26.10']
         arch: ['amd64', 'arm64']
+        exclude:
+        - container: '22.04'
+          arch: arm64
+        - container: '24.04'
+          arch: arm64
     env:
       DEBIAN_FRONTEND: noninteractive
       DEBFULLNAME: github-actions
@@ -133,7 +138,7 @@ jobs:
     container: fedora:${{ matrix.container }}
     strategy:
       matrix:
-        container: [43, 44, 45]
+        container: [44, 45]
     steps:
     - name: Download artifact
       uses: dawidd6/action-download-artifact@eab87c9830c39eff17e5a6eadb20bfb4bc880477 # v27
