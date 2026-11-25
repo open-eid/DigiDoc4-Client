@@ -17,6 +17,8 @@
 #include <cdoc/Io.h>
 #include <cdoc/Recipient.h>
 
+#include <map>
+
 //
 // libcdoc handler implementations
 //
@@ -207,5 +209,6 @@ struct StreamListSource final : public libcdoc::MultiDataSource {
 	libcdoc::result_t next(std::string &name, int64_t &size) final;
 
 	const std::vector<IOEntry> &_files;
+	std::map<std::string, size_t> _names;
 	int64_t _current = -1;
 };
