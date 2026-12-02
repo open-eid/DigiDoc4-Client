@@ -67,7 +67,7 @@ QPKCS11Library::QPKCS11Library(const QString &driver)
 	CK_RV err = f->C_Initialize(&init_args);
 	if(err != CKR_OK && err != CKR_CRYPTOKI_ALREADY_INITIALIZED)
 	{
-		qCWarning(PKCS11) << "Failed to initalize";
+		qCWarning(PKCS11) << "Failed to initialize";
 		f = nullptr;
 		return;
 	}
@@ -106,71 +106,46 @@ static std::shared_ptr<QPKCS11Library> loadLibrary(const QString &driver)
 
 std::shared_ptr<QPKCS11Library> QPKCS11Library::current()
 {
-	static const QMultiHash<QString,QByteArray> drivers {
+#if defined(Q_OS_MACOS) || defined(Q_OS_LINUX)
+	struct Driver { const char *atr; const char *path; };
+	static constexpr auto drivers = std::to_array<Driver>({
 #ifdef Q_OS_MACOS
-		{ QApplication::applicationDirPath() + "/opensc-pkcs11.so", {} },
-		{ "/Library/latvia-eid/lib/eidlv-pkcs11.bundle/Contents/MacOS/eidlv-pkcs11", "3BDB960080B1FE451F830012428F536549440F900020" }, // LV-G2
-		{ "/Library/latvia-eid/lib/eidlv-pkcs11.bundle/Contents/MacOS/eidlv-pkcs11", "3BDC960080B1FE451F830012428F54654944320F900012" }, // LV-G2.1
-		{ "/Library/mCard/lib/mcard-pkcs11.so", "3B9D188131FC358031C0694D54434F5373020604D1" }, // LT MaskTech 2.6.4
-		{ "/Library/mCard/lib/mcard-pkcs11.so", "3B9D188131FC358031C0694D54434F5373020605D0" }, // LT MaskTech 2.6.5
-		{ "/Library/Atostek ID/Atostek-ID-PKCS11.dylib", "3B7F9600008031B865B08504021B1200F6829000" }, // FI-G3.1
-		{ "/Library/Atostek ID/Atostek-ID-PKCS11.dylib", "3B7F9600008031B865B085050011122460829000" }, // FI-G4
-		{ "/Library/Atostek ID/Atostek-ID-PKCS11.dylib", "3B7F9600008031B865B085051024122460829000" }, // FI-G4.1
-		{ "/Library/mPolluxDigiSign/libcryptoki.dylib", "3B7F9600008031B865B08504021B1200F6829000" }, // FI-G3.1
-		{ "/Library/mPolluxDigiSign/libcryptoki.dylib", "3B7F9600008031B865B085050011122460829000" }, // FI-G4
-		{ "/Library/mPolluxDigiSign/libcryptoki.dylib", "3B7F9600008031B865B085051024122460829000" }, // FI-G4.1
-		{ "/Library/Frameworks/eToken.framework/Versions/Current/libeToken.dylib", "3BD5180081313A7D8073C8211030" },
-		{ "/Library/Frameworks/eToken.framework/Versions/Current/libeToken.dylib", "3BD518008131FE7D8073C82110F4" },
-		{ "/Library/Frameworks/eToken.framework/Versions/Current/libeToken.dylib", "3BFF9600008131FE4380318065B0846566FB12017882900085" },
-		{ "/Library/Frameworks/eToken.framework/Versions/Current/libIDPrimePKCS11.dylib", "3BFF9600008131804380318065B0850300EF120FFE82900066" },
-		{ "/Library/Frameworks/eToken.framework/Versions/Current/libIDPrimePKCS11.dylib", "3BFF9600008131FE4380318065B0855956FB120FFE82900000" },
-		{ "/Library/Frameworks/eToken.framework/Versions/Current/libIDPrimePKCS11.dylib", "3BFF9600008131FE4380318065B08505003912017882900040" },
-#elif defined(Q_OS_WIN)
-#ifdef _DEBUG
-		{ "opensc-pkcs11.dll", {} },
-#endif
+		{ "3BDB960080B1FE451F830012428F536549440F900020", "/Library/latvia-eid/lib/eidlv-pkcs11.bundle/Contents/MacOS/eidlv-pkcs11" }, // LV-G2
+		{ "3B9D188131FC358031C0694D54434F5373020604D1", "/Library/mCard/lib/mcard-pkcs11.so" }, // LT MaskTech 2.6.4
+		{ "3B9D188131FC358031C0694D54434F5373020605D0", "/Library/mCard/lib/mcard-pkcs11.so" }, // LT MaskTech 2.6.5
+		{ "3B7F9600008031B865B08504021B1200F6829000", "/Library/Atostek ID/Atostek-ID-PKCS11.dylib" }, // FI-G3.1
+		{ "3B7F9600008031B865B08504021B1200F6829000", "/Library/mPolluxDigiSign/libcryptoki.dylib" }, // FI-G3.1
 #else
-		{ "opensc-pkcs11.so", {} },
-#if defined(Q_OS_LINUX)
-		{ "/opt/latvia-eid/lib/eidlv-pkcs11.so", "3BDB960080B1FE451F830012428F536549440F900020" }, // LV-G2
-		{ "/opt/latvia-eid/lib/eidlv-pkcs11.so", "3BDC960080B1FE451F830012428F54654944320F900012" }, // LV-G2.1
-		{ "mcard-pkcs11.so", "3B9D188131FC358031C0694D54434F5373020604D1" }, // LT MaskTech 2.6.4
-		{ "mcard-pkcs11.so", "3B9D188131FC358031C0694D54434F5373020605D0" }, // LT MaskTech 2.6.5
+		{ "3BDB960080B1FE451F830012428F536549440F900020", "/opt/latvia-eid/lib/eidlv-pkcs11.so" }, // LV-G2
+		{ "3B9D188131FC358031C0694D54434F5373020604D1", "mcard-pkcs11.so" }, // LT MaskTech 2.6.4
+		{ "3B9D188131FC358031C0694D54434F5373020605D0", "mcard-pkcs11.so" }, // LT MaskTech 2.6.5
 #if Q_PROCESSOR_WORDSIZE == 8
-		{ "/usr/lib/Atostek-ID-PKCS11.so", "3B7F9600008031B865B08504021B1200F6829000" }, // FI-G3.1
-		{ "/usr/lib/Atostek-ID-PKCS11.so", "3B7F9600008031B865B085050011122460829000" }, // FI-G4
-		{ "/usr/lib/Atostek-ID-PKCS11.so", "3B7F9600008031B865B085051024122460829000" }, // FI-G4.1
-		{ "/usr/lib64/libcryptoki.so", "3B7F9600008031B865B08504021B1200F6829000" }, // FI-G3.1
-		{ "/usr/lib64/libcryptoki.so", "3B7F9600008031B865B085050011122460829000" }, // FI-G4
-		{ "/usr/lib64/libcryptoki.so", "3B7F9600008031B865B085051024122460829000" }, // FI-G4.1
+		{ "3B7F9600008031B865B08504021B1200F6829000", "/usr/lib/Atostek-ID-PKCS11.so" }, // FI-G3.1
+		{ "3B7F9600008031B865B08504021B1200F6829000", "/usr/lib64/libcryptoki.so" }, // FI-G3.1
 #else
-		{ "libcryptoki.so", "3B7F9600008031B865B08504021B1200F6829000" }, // FI-G3.1
-		{ "libcryptoki.so", "3B7F9600008031B865B085050011122460829000" }, // FI-G4
-		{ "libcryptoki.so", "3B7F9600008031B865B085051024122460829000" }, // FI-G4.1
-#endif
-		{ "/usr/lib/libeTPkcs11.so", "3BD5180081313A7D8073C8211030" },
-		{ "/usr/lib/libeTPkcs11.so", "3BD518008131FE7D8073C82110F4" },
-		{ "/usr/lib/libeTPkcs11.so", "3BFF9600008131FE4380318065B0846566FB12017882900085" },
-		{ "/usr/lib/libIDPrimePKCS11.so", "3BFF9600008131804380318065B0850300EF120FFE82900066" },
-		{ "/usr/lib/libIDPrimePKCS11.so", "3BFF9600008131FE4380318065B0855956FB120FFE82900000" },
-		{ "/usr/lib/libIDPrimePKCS11.so", "3BFF9600008131FE4380318065B08505003912017882900040" },
+		{ "3B7F9600008031B865B08504021B1200F6829000", "libcryptoki.so" }, // FI-G3.1
 #endif
 #endif
-	};
+	});
 	for(const QString &reader: QPCSC::instance().readers())
 	{
 		QPCSCReader r(reader);
 		if(!r.isPresent())
 			continue;
 		QByteArray atr = r.atr();
-		for(auto i = drivers.cbegin(); i != drivers.cend(); ++i) {
-			if(i.value() == atr) {
-				if(auto lib = loadLibrary(i.key()))
+		for(const auto &[driverAtr, path]: drivers) {
+			if(atr == driverAtr) {
+				if(auto lib = loadLibrary(QString::fromUtf8(path)))
 					return lib;
 			}
 		}
 	}
-	return loadLibrary(drivers.key({}));
+#endif
+#ifdef Q_OS_MACOS
+	return loadLibrary(QApplication::applicationDirPath() + "/../PlugIns/opensc-pkcs11.so");
+#else
+	return loadLibrary(QStringLiteral("opensc-pkcs11.so"));
+#endif
 }
 
 template<typename Result>
@@ -193,13 +168,12 @@ std::vector<CK_OBJECT_HANDLE> QPKCS11Library::findObject(CK_SESSION_HANDLE sessi
 	if(!f)
 		return result;
 	CK_BBOOL _true = CK_TRUE;
-	std::vector<CK_ATTRIBUTE> attr{
+	auto attr = std::to_array<CK_ATTRIBUTE>({
 		{ CKA_CLASS, &cls, sizeof(cls) },
-		{ CKA_TOKEN, &_true, sizeof(_true) }
-	};
-	if(!id.isEmpty())
-		attr.push_back({ CKA_ID, CK_VOID_PTR(id.data()), CK_ULONG(id.size()) });
-	if(f->C_FindObjectsInit(session, attr.data(), CK_ULONG(attr.size())) != CKR_OK)
+		{ CKA_TOKEN, &_true, sizeof(_true) },
+		{ CKA_ID, CK_VOID_PTR(id.data()), CK_ULONG(id.size()) },
+	});
+	if(f->C_FindObjectsInit(session, attr.data(), CK_ULONG(id.isEmpty() ? attr.size() - 1 : attr.size())) != CKR_OK)
 		return result;
 
 	CK_ULONG count = 32;
@@ -248,7 +222,7 @@ bool QPKCS11::isPSS() const
 	CK_ULONG count = 0;
 	if(d->l->f->C_GetMechanismList(slot, nullptr, &count) != CKR_OK)
 		return false;
-	QVector<CK_MECHANISM_TYPE> mech(count);
+	QList<CK_MECHANISM_TYPE> mech(count);
 	if(d->l->f->C_GetMechanismList(slot, mech.data(), &count) != CKR_OK)
 		return false;
 	mech.resize(count);
@@ -423,7 +397,7 @@ QPKCS11::Status QPKCS11::login(const TokenData &t, const QString &pin)
 	auto currentSlot = t.data(QStringLiteral("slot")).value<CK_SLOT_ID>();
 	d->id = t.data(QStringLiteral("id")).toByteArray();
 
-	CK_TOKEN_INFO token;
+	CK_TOKEN_INFO token{};
 	if(d->l->f->C_GetTokenInfo(currentSlot, &token) != CKR_OK ||
 		d->l->f->C_OpenSession(currentSlot, CKF_SERIAL_SESSION, nullptr, nullptr, &d->session) != CKR_OK)
 		return UnknownError;
@@ -476,11 +450,11 @@ QList<TokenData> QPKCS11::tokens()
 	auto d = QPKCS11Library::current();
 	if(!d || !d->f)
 		return list;
-	size_t size = 0;
-	if(d->f->C_GetSlotList(CK_TRUE, nullptr, CK_ULONG_PTR(&size)) != CKR_OK)
+	CK_ULONG size = 0;
+	if(d->f->C_GetSlotList(CK_TRUE, nullptr, &size) != CKR_OK)
 		return list;
 	std::vector<CK_SLOT_ID> slotIDs(size);
-	if(d->f->C_GetSlotList(CK_TRUE, slotIDs.data(), CK_ULONG_PTR(&size)) != CKR_OK)
+	if(d->f->C_GetSlotList(CK_TRUE, slotIDs.data(), &size) != CKR_OK)
 		return list;
 	slotIDs.resize(size);
 	for(CK_SLOT_ID slot: slotIDs)
