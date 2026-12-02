@@ -301,7 +301,7 @@ bool SDocumentModel::addFile(const QString &file, const QString &mime)
 	}
 	if(doc->addFile(file, mime))
 	{
-		emit added(FileDialog::normalized(fileName));
+		emit added(displayName(rowCount() - 1));
 		return true;
 	}
 	return false;
@@ -312,12 +312,12 @@ QString SDocumentModel::containerName() const
 	return doc->fileName();
 }
 
-QString SDocumentModel::data(int row) const
+QString SDocumentModel::rawName(int row) const
 {
 	if(row >= rowCount())
 		return {};
 
-	return from(doc->b->dataFiles().at(size_t(row))->fileName());
+	return QString::fromStdString(doc->b->dataFiles().at(size_t(row))->fileName());
 }
 
 quint64 SDocumentModel::fileSize(int row) const
@@ -335,8 +335,8 @@ bool SDocumentModel::removeRow(int row)
 
 	try
 	{
-		removeTempFile(data(row));
 		doc->b->removeDataFile(unsigned(row));
+		removeTempFile(row);
 		doc->modified = true;
 		return true;
 	}
@@ -351,7 +351,8 @@ int SDocumentModel::rowCount() const
 
 QString SDocumentModel::save(int row, const QString &path) const
 {
-	if(row >= rowCount())
+	// std::ofstream stops at NUL and would write a different file
+	if(row >= rowCount() || path.contains(QChar::Null))
 		return {};
 	// Overwrite in place: on macOS replacing the file would invalidate the
 	// sandbox's security-scoped bookmark for a path picked in a file dialog
@@ -689,7 +690,7 @@ bool DigiDoc::save(QString filename)
 		QWidget *parent = parentWidget();
 		auto *dlg = WarningDialog::create(parent)
 			->withTitle(MainWindow::tr("Cannot alter container"))
-			->withText(MainWindow::tr("Cannot alter container %1. Save different location?").arg(FileDialog::normalized(filename)))
+			->withText(MainWindow::tr("Cannot alter container %1. Save different location?").arg(FileDialog::displayName(filename)))
 			->addButton(WarningDialog::YES, QMessageBox::Yes);
 		if(dlg->exec() != QMessageBox::Yes)
 			return false;
