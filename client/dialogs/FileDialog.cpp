@@ -47,8 +47,8 @@ QString FileDialog::createNewFileName(const QString &file, bool signature, QWidg
 		Settings::CDOC2_DEFAULT ? QStringLiteral(".cdoc2") : QStringLiteral(".cdoc");
 	const QString type = signature ? tr("signature container") : tr("crypto container");
 	QString capitalized = type[0].toUpper() + type.mid(1);
-	const QFileInfo f(normalized(file));
-	QString fileName = QDir::toNativeSeparators(f.absolutePath() + QDir::separator() + f.completeBaseName() + extension);
+	const QFileInfo f(file);
+	QString fileName = QDir::toNativeSeparators(f.dir().absoluteFilePath(safeName(f.completeBaseName() + extension)));
 #ifndef Q_OS_MACOS
 	// macOS App Sandbox restricts the rights of the application to write to the filesystem outside of
 	// app sandbox; user must explicitly give permission to write data to the specific folders.
@@ -342,8 +342,11 @@ QString FileDialog::getSaveFileName(QWidget *parent, const QString &caption, con
 		filter = tr("Documents (%1)").arg(QLatin1String("*.edoc"));
 	else if(filename.endsWith(QLatin1String(".pdf"), Qt::CaseInsensitive))
 		filter = tr("Documents (%1)").arg(QLatin1String("*.pdf"));
+	QString suggestedPath = filename;
+	if(const QString basename = QFileInfo(filename).fileName(); !basename.isEmpty())
+		suggestedPath.replace(filename.size() - basename.size(), basename.size(), safeName(basename));
 	QString file;
-	while(!(file = QFileDialog::getSaveFileName(parent, caption, normalized(filename), filter)).isEmpty())
+	while(!(file = QFileDialog::getSaveFileName(parent, caption, suggestedPath, filter)).isEmpty())
 	{
 		if(fileIsWritable(file))
 			return result(std::move(file));
@@ -355,18 +358,32 @@ QString FileDialog::getSaveFileName(QWidget *parent, const QString &caption, con
 	return file;
 }
 
+#define BIDI_CONTROLS \
+	"\\x{061C}" /* ARABIC LETTER MARK */ \
+	"\\x{200E}" /* LEFT-TO-RIGHT MARK */ \
+	"\\x{200F}" /* RIGHT-TO-LEFT MARK */ \
+	"\\x{202A}-\\x{202E}" /* LEFT-TO-RIGHT EMBEDDING, RIGHT-TO-LEFT EMBEDDING, POP DIRECTIONAL FORMATTING, LEFT-TO-RIGHT OVERRIDE, RIGHT-TO-LEFT OVERRIDE */ \
+	"\\x{2066}-\\x{2069}" /* LEFT-TO-RIGHT ISOLATE, RIGHT-TO-LEFT ISOLATE, FIRST STRONG ISOLATE, POP DIRECTIONAL ISOLATE */
+
+#define FILENAME_CONTROLS \
+	"\\x{0000}-\\x{001F}" /* NUL can truncate native paths and line controls can split the displayed name. */ \
+	"\\x{007F}-\\x{009F}" /* Invisible controls can affect display, including Qt's U+009C separator. */ \
+	"\\x{2028}\\x{2029}" /* Unicode line and paragraph separators can hide the extension on a second line. */
+
 QString FileDialog::normalized(const QString &data)
 {
 	static const QRegularExpression control(QStringLiteral(
 		"["
 		"\\x{009C}" // Qt treats STRING TERMINATOR as a length-variant separator
-		"\\x{061C}" // ARABIC LETTER MARK
-		"\\x{200E}" // LEFT-TO-RIGHT MARK
-		"\\x{200F}" // RIGHT-TO-LEFT MARK
-		"\\x{202A}-\\x{202E}" // LEFT-TO-RIGHT EMBEDDING, RIGHT-TO-LEFT EMBEDDING, POP DIRECTIONAL FORMATTING, LEFT-TO-RIGHT OVERRIDE, RIGHT-TO-LEFT OVERRIDE
-		"\\x{2066}-\\x{2069}" // LEFT-TO-RIGHT ISOLATE, RIGHT-TO-LEFT ISOLATE, FIRST STRONG ISOLATE, POP DIRECTIONAL ISOLATE
+		BIDI_CONTROLS
 		"]"));
 	return data.normalized(QString::NormalizationForm_C).remove(control);
+}
+
+QString FileDialog::displayName(const QString &file)
+{
+	static const QRegularExpression controls(QStringLiteral("[" FILENAME_CONTROLS "]"));
+	return normalized(QString(file).replace(controls, QStringLiteral("_")));
 }
 
 QString FileDialog::result(QString str)
@@ -380,7 +397,12 @@ QString FileDialog::result(QString str)
 
 QString FileDialog::safeName(const QString &file)
 {
-	QFileInfo info(file);
+	static const QRegularExpression controls(QStringLiteral(
+		"["
+		FILENAME_CONTROLS
+		BIDI_CONTROLS
+		"]"));
+	QFileInfo info(QString(file).replace(controls, QStringLiteral("_")));
 	QString filename = info.fileName();
 #ifdef Q_OS_WIN
 	static const QStringList disabled { "CON", "PRN", "AUX", "NUL",
@@ -395,5 +417,5 @@ QString FileDialog::safeName(const QString &file)
 	static const QRegularExpression replace(QStringLiteral("[\\\\/]"));
 #endif
 	filename.replace(replace, QStringLiteral("_"));
-	return filename;
+	return filename.normalized(QString::NormalizationForm_C);
 }

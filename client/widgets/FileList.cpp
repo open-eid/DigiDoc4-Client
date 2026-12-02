@@ -113,7 +113,7 @@ void FileList::save(FileItem *item)
 {
 	if(int i = index(item); documentModel && i != -1)
 	{
-		QString file = FileDialog::safeName(documentModel->data(i));
+		QString file = documentModel->saveName(i);
 		QString extension = QFileInfo(file).suffix();
 		QString capitalized = extension.isEmpty() ? QString() : extension[0].toUpper() + extension.mid(1);
 		QString dest = FileDialog::getSaveFileName(this, FileDialog::tr("Save file"),
@@ -137,7 +137,7 @@ void FileList::saveAll()
 	int b = QMessageBox::No;	// default
 	for( int i = 0; i < documentModel->rowCount(); ++i )
 	{
-		QString dest = dir + QDir::separator() + FileDialog::safeName(documentModel->data(i));
+		QString dest = dir + QDir::separator() + documentModel->saveName(i);
 		if( QFile::exists( dest ) )
 		{
 			if(b == QMessageBox::YesToAll)
@@ -195,7 +195,7 @@ void FileList::setModel(DocumentModel *documentModel)
 
 	auto count = documentModel->rowCount();
 	for(int i = 0; i < count; i++)
-		addFile(documentModel->data(i));
+		addFile(documentModel->displayName(i));
 }
 
 void FileList::stateChange(ria::qdigidoc4::ContainerState state)

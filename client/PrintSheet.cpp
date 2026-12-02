@@ -94,7 +94,7 @@ PrintSheet::PrintSheet( DigiDoc *doc, QPrinter *printer )
 	for( int i = 0; i < doc->documentModel()->rowCount(); ++i )
 	{
 		int fileHeight = drawTextRect( QRect( left, top+5, right - left - 150, 20 ),
-			doc->documentModel()->data(i) );
+			doc->documentModel()->displayName(i));
 		drawTextRect( QRect( right-150, top+5, 150, fileHeight ),
 			fileSize(doc->documentModel()->fileSize(i)));
 		top += fileHeight;

@@ -85,7 +85,6 @@ class SDocumentModel final: public DocumentModel
 
 public:
 	bool addFile(const QString &file, const QString &mime = QStringLiteral("application/octet-stream")) final;
-	QString data(int row) const final;
 	quint64 fileSize(int row) const final;
 	bool removeRow(int row) final;
 	int rowCount() const final;
@@ -96,6 +95,7 @@ private:
 	Q_DISABLE_COPY(SDocumentModel)
 
 	QString containerName() const final;
+	QString rawName(int row) const final;
 
 	DigiDoc *doc;
 	friend class DigiDoc;

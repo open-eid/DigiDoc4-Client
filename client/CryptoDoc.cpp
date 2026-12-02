@@ -152,7 +152,7 @@ bool CDocumentModel::addFile(const QString &file, const QString &mime)
 		data->size(),
 		std::move(data),
 	});
-	emit added(FileDialog::normalized(info.fileName()));
+	emit added(displayName(rowCount() - 1));
 	return true;
 }
 
@@ -176,9 +176,9 @@ QString CDocumentModel::copy(int row, const QString &dst) const
 	return {};
 }
 
-QString CDocumentModel::data(int row) const
+QString CDocumentModel::rawName(int row) const
 {
-	return FileDialog::normalized(QString::fromStdString(d->files.at(row).name));
+	return QString::fromStdString(d->files.at(row).name);
 }
 
 quint64 CDocumentModel::fileSize(int row) const
@@ -206,8 +206,8 @@ bool CDocumentModel::removeRow(int row)
 		return false;
 	}
 
-	removeTempFile(data(row));
 	d->files.erase(d->files.cbegin() + row);
+	removeTempFile(row);
 	return true;
 }
 
