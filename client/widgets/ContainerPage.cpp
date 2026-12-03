@@ -178,11 +178,11 @@ void ContainerPage::encrypt(CryptoDoc *container)
 		if(!p.exec())
 			return;
 		label = p.label();
-		secret = p.secret();
+		secret = p.takeSecret();
 	}
 
 	WaitDialogHolder waitDialog(this, tr("Encrypting"));
-	if(!container->encrypt(container->fileName(), label, secret))
+	if(!container->encrypt(container->fileName(), label, std::move(secret)))
 		return;
 	transition(container);
 	emit action(EncryptContainerSuccess);
@@ -276,7 +276,7 @@ void ContainerPage::transition(CryptoDoc *container)
 				p.setLabel(QString::fromStdString(params.contains("label") ? params["label"] : key.lock.label));
 				if (!p.exec())
 					return;
-				decrypt(container, key.lock, p.secret(), {});
+				decrypt(container, key.lock, p.takeSecret(), {});
 			}
 			else {
 				std::unique_ptr<QCryptoBackend> backend;
