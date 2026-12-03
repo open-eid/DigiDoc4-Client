@@ -112,7 +112,7 @@ void MainWindow::changeEvent(QEvent* event)
 	{
 		ui->retranslateUi(this);
 		ui->version->setText(QStringLiteral("%1%2").arg(tr("Ver. "), Application::applicationVersion()));
-		setWindowTitle(windowFilePath().isEmpty() ? tr("DigiDoc4 Client") : FileDialog::normalized(QFileInfo(windowFilePath()).fileName()));
+		setWindowTitle(windowFilePath().isEmpty() ? tr("DigiDoc4 Client") : FileDialog::displayName(QFileInfo(windowFilePath()).fileName()));
 	}
 	QWidget::changeEvent(event);
 }
