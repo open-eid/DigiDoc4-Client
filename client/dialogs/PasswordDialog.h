@@ -24,7 +24,7 @@ public:
 
 	void setLabel(const QString& label);
 	QString label();
-	QByteArray secret() const;
+	QByteArray takeSecret();
 
 private:
 	Ui::PasswordDialog *ui;

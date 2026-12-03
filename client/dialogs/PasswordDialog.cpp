@@ -55,6 +55,8 @@ PasswordDialog::PasswordDialog(Mode mode, QWidget *parent)
 
 PasswordDialog::~PasswordDialog()
 {
+	ui->passwordLine->clearSensitive();
+	ui->password2Line->clearSensitive();
 	delete ui;
 }
 
@@ -71,7 +73,10 @@ PasswordDialog::label()
 }
 
 QByteArray
-PasswordDialog::secret() const
+PasswordDialog::takeSecret()
 {
-	return ui->passwordLine->text().toUtf8();
+	QByteArray secret = ui->passwordLine->text().toUtf8();
+	ui->passwordLine->clearSensitive();
+	ui->password2Line->clearSensitive();
+	return secret;
 }
