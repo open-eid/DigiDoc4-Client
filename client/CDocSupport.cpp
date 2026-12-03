@@ -4,15 +4,10 @@
 #include <QtCore/QBuffer>
 #include <QtCore/QDir>
 #include <QtCore/QJsonObject>
-#include <QtCore/QMessageAuthenticationCode>
 #include <QtCore/QStorageInfo>
 #include <QtCore/QtEndian>
 #include <QtCore/QTemporaryFile>
 #include <QtCore/QUrlQuery>
-#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
-#include <QtCore/QSpan>
-#endif
-#include <QtNetwork/QPasswordDigestor>
 #include <QtNetwork/QSslConfiguration>
 #include <QtNetwork/QSslKey>
 #include <QLoggingCategory>
@@ -42,10 +37,6 @@ QDebug operator<<(QDebug d, std::string_view str) {
 	return d << QUtf8StringView(str);
 }
 #endif
-
-static QByteArray asByteArray(QByteArrayView data) {
-	return QByteArray::fromRawData(data.data(), data.size());
-}
 
 std::vector<libcdoc::FileInfo>
 CDocSupport::getCDocFileList(const QString &filename)
@@ -196,41 +187,11 @@ DDCryptoBackend::deriveHMACExtract(std::vector<uint8_t>& dst, const std::vector<
 }
 
 libcdoc::result_t
-DDCryptoBackend::extractHKDF(std::vector<uint8_t> &dst, const std::vector<uint8_t> &salt,
-	const std::vector<uint8_t> &pwSalt, int32_t kdfIter, unsigned int idx)
+DDCryptoBackend::getSecret(std::vector<uint8_t> &dst, unsigned int /*idx*/)
 {
-	if(secret.isEmpty() || salt.empty() || kdfIter < 0 || (kdfIter > 0 && pwSalt.empty()))
+	if(secret.isEmpty())
 		return INVALID_PARAMS;
-
-	QByteArray derivedKeyMaterial;
-	auto keyMaterialGuard = qScopeGuard([&] { derivedKeyMaterial.fill(0); });
-	QByteArrayView keyMaterial(secret);
-	if(kdfIter > 0) {
-		derivedKeyMaterial = QPasswordDigestor::deriveKeyPbkdf2(QCryptographicHash::Sha256,
-			secret, asByteArray(pwSalt), kdfIter, 32);
-		keyMaterial = QByteArrayView(derivedKeyMaterial);
-	} else if(secret.size() != 32) {
-		return INVALID_PARAMS;
-	}
-	if(keyMaterial.size() != 32)
-		return libcdoc::CRYPTO_ERROR;
-
-#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
-	dst.resize(32);
-	const QByteArrayView result = QMessageAuthenticationCode::hashInto(
-		dst, keyMaterial, salt, QCryptographicHash::Sha256);
-	if(result.size() != 32) {
-		std::fill(dst.begin(), dst.end(), 0);
-		dst.clear();
-		return libcdoc::CRYPTO_ERROR;
-	}
-#else
-	QByteArray kekPreMaster = QMessageAuthenticationCode::hash(asByteArray(keyMaterial), asByteArray(salt), QCryptographicHash::Sha256);
-	auto kekPreMasterGuard = qScopeGuard([&] { kekPreMaster.fill(0); });
-	if(kekPreMaster.size() != 32)
-		return libcdoc::CRYPTO_ERROR;
-	dst.assign(kekPreMaster.cbegin(), kekPreMaster.cend());
-#endif
+	dst.assign(secret.cbegin(), secret.cend());
 	return libcdoc::OK;
 }
 
