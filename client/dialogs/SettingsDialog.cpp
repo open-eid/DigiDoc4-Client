@@ -28,7 +28,6 @@
 #include <QtCore/QThreadPool>
 #include <QtGui/QDesktopServices>
 #include <QtNetwork/QNetworkProxy>
-#include <QtWidgets/QInputDialog>
 #include <QtWidgets/QMessageBox>
 
 #include <algorithm>
@@ -40,10 +39,13 @@
 using namespace Qt::StringLiterals;
 #endif
 
-#define qdigidoc4log FileDialog::logPath(QStringLiteral("%1.log").arg(QApplication::applicationName()))
-
 namespace
 {
+
+QString appLogPath()
+{
+	return FileDialog::logPath(QStringLiteral("%1.log").arg(QApplication::applicationName()));
+}
 
 void applyProxyConfig(int config, const QString &host, const QString &port,
 	const QString &user, const QString &pass)
@@ -99,7 +101,7 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
 
 	// pageGeneral
 	selectLanguage();
-	connect(ui->langGroup, qOverload<QAbstractButton*>(&QButtonGroup::buttonClicked), this,
+	connect(ui->langGroup, &QButtonGroup::buttonClicked, this,
 		[this](QAbstractButton *button){ retranslate(button->property("lang").toString()); });
 
 	ui->chkShowPrintSummary->setChecked(Settings::SHOW_PRINT_SUMMARY);
@@ -140,7 +142,7 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
 		if(url.isEmpty())
 		{
 			Settings::TSA_CERT.clear();
-			updateTSACert(QSslCertificate());
+			updateCert(QSslCertificate(), ui->btShowTSACert, ui->txtTSACert);
 		}
 	});
 	connect(ui->txtTimeStampArchive, &QLineEdit::textChanged, this, [this](const QString &url) {
@@ -148,7 +150,7 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
 		if(url.isEmpty())
 		{
 			Settings::TSA_CERT_ARCHIVE.clear();
-			updateTSACertArchive(QSslCertificate());
+			updateCert(QSslCertificate(), ui->btShowTSACertArchive, ui->txtTSACertArchive);
 		}
 	});
 	connect(ui->helpTimeStamp, &QToolButton::clicked, this, []{
@@ -160,18 +162,19 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
 		if(cert.isNull())
 			return;
 		Settings::TSA_CERT = cert.toDer().toBase64();
-		updateTSACert(cert);
+		updateCert(cert, ui->btShowTSACert, ui->txtTSACert);
 	});
-	updateTSACert(QSslCertificate(QByteArray::fromBase64(Settings::TSA_CERT), QSsl::Der));
+	updateCert(QSslCertificate(QByteArray::fromBase64(Settings::TSA_CERT), QSsl::Der), ui->btShowTSACert, ui->txtTSACert);
 	connect(ui->btInstallTSACertArchive, &QPushButton::clicked, this, [this] {
 		QSslCertificate cert = selectCert(tr("Select archive Time-Stamping server certificate"),
 			tr("Archive Time-Stamping service SSL certificate"));
 		if(cert.isNull())
 			return;
 		Settings::TSA_CERT_ARCHIVE = cert.toDer().toBase64();
-		updateTSACertArchive(cert);
+		updateCert(cert, ui->btShowTSACertArchive, ui->txtTSACertArchive);
 	});
-	updateTSACertArchive(QSslCertificate(QByteArray::fromBase64(Settings::TSA_CERT_ARCHIVE), QSsl::Der));
+	updateCert(QSslCertificate(QByteArray::fromBase64(Settings::TSA_CERT_ARCHIVE), QSsl::Der),
+		ui->btShowTSACertArchive, ui->txtTSACertArchive);
 
 	// pageServices - MID
 	ui->rdMIDUUIDDefault->setDisabled(Settings::MID_UUID_CUSTOM.isLocked());
@@ -213,7 +216,7 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
 		if(url.isEmpty())
 		{
 			Settings::SIVA_CERT.clear();
-			updateSiVaCert(QSslCertificate());
+			updateCert(QSslCertificate(), ui->btShowSiVaCert, ui->txtSiVaCert);
 		}
 	});
 	connect(ui->helpSiVa, &QToolButton::clicked, this, []{
@@ -225,9 +228,9 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
 		if(cert.isNull())
 			return;
 		Settings::SIVA_CERT = cert.toDer().toBase64();
-		updateSiVaCert(cert);
+		updateCert(cert, ui->btShowSiVaCert, ui->txtSiVaCert);
 	});
-	updateSiVaCert(QSslCertificate(QByteArray::fromBase64(Settings::SIVA_CERT), QSsl::Der));
+	updateCert(QSslCertificate(QByteArray::fromBase64(Settings::SIVA_CERT), QSsl::Der), ui->btShowSiVaCert, ui->txtSiVaCert);
 
 	// pageEncryption
 	ui->wgtCDoc2->hide();
@@ -261,15 +264,16 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
 	ui->cmbCdoc2Name->addItem(tr("Use a manually specified key transfer server for encryption"), Settings::CDOC2_UUID);
 	QString cdoc2Service = Settings::CDOC2_DEFAULT_KEYSERVER;
 	ui->cmbCdoc2Name->setCurrentIndex(ui->cmbCdoc2Name->findData(cdoc2Service));
-	connect(ui->cmbCdoc2Name, qOverload<int>(&QComboBox::currentIndexChanged), this, [this, setCDoc2Values] (int index) {
+	connect(ui->cmbCdoc2Name, &QComboBox::currentIndexChanged, this, [this, setCDoc2Values] (int index) {
 		QString key = ui->cmbCdoc2Name->itemData(index).toString();
 		Settings::CDOC2_DEFAULT_KEYSERVER = key;
 		setCDoc2Values(key);
 	});
 	setCDoc2Values(cdoc2Service);
-	connect(ui->txtCdoc2UUID, &QLineEdit::textEdited, this, [](const QString &uuid) {
+	connect(ui->txtCdoc2UUID, &QLineEdit::textEdited, this, [this](const QString &uuid) {
 		Settings::CDOC2_UUID = uuid;
 		Settings::CDOC2_DEFAULT_KEYSERVER = uuid;
+		ui->cmbCdoc2Name->setItemData(ui->cmbCdoc2Name->count() - 1, uuid);
 	});
 	connect(ui->txtCdoc2Fetch, &QLineEdit::textEdited, this, [this](const QString &url) {
 		Settings::CDOC2_GET = url;
@@ -277,7 +281,7 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
 		{
 			Settings::CDOC2_GET_CERT.clear();
 			Settings::CDOC2_POST_CERT.clear();
-			updateCDoc2Cert(QSslCertificate());
+			updateCert(QSslCertificate(), ui->btShowCDoc2Cert, ui->txtCDoc2Cert);
 		}
 	});
 	connect(ui->txtCdoc2Post, &QLineEdit::textEdited, this, [this](const QString &url) {
@@ -286,7 +290,7 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
 		{
 			Settings::CDOC2_GET_CERT.clear();
 			Settings::CDOC2_POST_CERT.clear();
-			updateCDoc2Cert(QSslCertificate());
+			updateCert(QSslCertificate(), ui->btShowCDoc2Cert, ui->txtCDoc2Cert);
 		}
 	});
 #else
@@ -302,9 +306,10 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
 			return;
 		Settings::CDOC2_GET_CERT = cert.toDer().toBase64();
 		Settings::CDOC2_POST_CERT = cert.toDer().toBase64();
-		updateCDoc2Cert(cert);
+		updateCert(cert, ui->btShowCDoc2Cert, ui->txtCDoc2Cert);
 	});
-	updateCDoc2Cert(QSslCertificate(QByteArray::fromBase64(Settings::CDOC2_GET_CERT), QSsl::Der));
+	updateCert(QSslCertificate(QByteArray::fromBase64(Settings::CDOC2_GET_CERT), QSsl::Der),
+		ui->btShowCDoc2Cert, ui->txtCDoc2Cert);
 
 	// pageProxy
 #ifdef Q_OS_MACOS
@@ -350,7 +355,7 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
 	connect(ui->chkLibdigidocppDebug, &QCheckBox::toggled, this, [this](bool checked) {
 		Settings::LIBDIGIDOCPP_DEBUG = checked;
 		Application::closeLog();
-		QFile::remove(qdigidoc4log);
+		QFile::remove(appLogPath());
 		if(!checked)
 			return;
 #ifdef Q_OS_MACOS
@@ -419,11 +424,16 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
 	});
 	connect(ui->btnNavSaveLibdigidocpp, &QPushButton::clicked, this, [this]{
 		Settings::LIBDIGIDOCPP_DEBUG = false;
+		{
+			// The toggle handler would delete the log before it is saved
+			const QSignalBlocker blocker(ui->chkLibdigidocppDebug);
+			ui->chkLibdigidocppDebug->setChecked(false);
+		}
 		Application::closeLog();
 		const QByteArray cdocLog = DDCDocLogger::logData();
 		QString log = FileDialog::logPath(QStringLiteral("libdigidocpp.log"));
 		saveFile(QStringLiteral("libdigidocpp.txt"), log);
-		saveFile(QStringLiteral("qdigidoc4.txt"), qdigidoc4log);
+		saveFile(QStringLiteral("qdigidoc4.txt"), appLogPath());
 		if(!cdocLog.isEmpty())
 			saveFile(QStringLiteral("libcdoc.txt"), cdocLog);
 		showPage(DiagnosticsSettings);
@@ -531,26 +541,6 @@ void SettingsDialog::updateCert(const QSslCertificate &c, QPushButton *btn, Cert
 	});
 }
 
-void SettingsDialog::updateCDoc2Cert(const QSslCertificate &c)
-{
-	updateCert(c, ui->btShowCDoc2Cert, ui->txtCDoc2Cert);
-}
-
-void SettingsDialog::updateSiVaCert(const QSslCertificate &c)
-{
-	updateCert(c, ui->btShowSiVaCert, ui->txtSiVaCert);
-}
-
-void SettingsDialog::updateTSACertArchive(const QSslCertificate &c)
-{
-	updateCert(c, ui->btShowTSACertArchive, ui->txtTSACertArchive);
-}
-
-void SettingsDialog::updateTSACert(const QSslCertificate &c)
-{
-	updateCert(c, ui->btShowTSACert, ui->txtTSACert);
-}
-
 QSslCertificate SettingsDialog::selectCert(const QString &label, const QString &format)
 {
 	QFile file(FileDialog::getOpenFileName(this, label, {}, QStringLiteral("%1 (*.crt *.cer *.pem)").arg(format)));
@@ -634,7 +624,6 @@ void SettingsDialog::useDefaultSettings()
 	ui->rdTimeStampDefault->setChecked(true);
 	ui->rdSiVaDefault->setChecked(true);
 	ui->rdMIDUUIDDefault->setChecked(true);
-	ui->rdCdoc2->setChecked(Settings::CDOC2_DEFAULT.DEFAULT);
 }
 
 void SettingsDialog::showPage(int page)
@@ -648,7 +637,7 @@ void SettingsDialog::showPage(int page)
 	ui->btnNavSaveReport->setVisible(page == DiagnosticsSettings);
 	ui->btnNavSaveLibdigidocpp->setVisible(page == DiagnosticsSettings &&
 		(QFile::exists(FileDialog::logPath(QStringLiteral("libdigidocpp.log"))) ||
-		 QFile::exists(qdigidoc4log)));
+		 QFile::exists(appLogPath())));
 #ifdef Q_OS_WIN
 	ui->btnNavFromHistory->setVisible(page == GeneralSettings);
 #else
