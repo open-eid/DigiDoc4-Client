@@ -40,8 +40,22 @@ struct ExtendSigner final: public Signer
 	}
 };
 
+struct ContainerPath: public Container
+{
+	static QString get(const Container &c) { return QString::fromStdString((c.*&ContainerPath::path)()); }
+};
+
 static std::string to(const QString &str) { return str.toStdString(); }
 static QString from(const std::string &str) { return FileDialog::normalized(QString::fromStdString(str)); }
+
+static std::string clientUserAgent()
+{
+	return QStringLiteral("%1/%2 (%3) Devices: %4").arg(
+		QCoreApplication::applicationName(),
+		QCoreApplication::applicationVersion(),
+		Common::applicationOs(),
+		Common::drivers().join(',')).toStdString();
+}
 
 struct ServiceConfirmation final: public ContainerOpenCB
 {
@@ -222,9 +236,10 @@ QDateTime DigiDocSignature::toTime(const std::string &time)
 {
 	if(time.empty())
 		return {};
-	QDateTime date = QDateTime::fromString(from(time), QStringLiteral("yyyy-MM-dd'T'hh:mm:ss'Z'"));
-	date.setTimeSpec(Qt::UTC);
-	return date;
+	QDateTime date = QDateTime::fromString(from(time), Qt::ISODate);
+	if(date.timeSpec() == Qt::LocalTime)
+		return {};
+	return date.toUTC();
 }
 
 QDateTime DigiDocSignature::trustedTime() const
@@ -425,14 +440,11 @@ bool DigiDoc::extend()
 	QWidget *parent = parentWidget();
 	try {
 		ExtendSigner signer;
-		signer.setUserAgent(QStringLiteral("%1/%2 (%3) Devices: %4").arg(
-			QCoreApplication::applicationName(),
-			QCoreApplication::applicationVersion(),
-			Common::applicationOs(),
-			Common::drivers().join(',')).toUtf8().constData());
+		signer.setUserAgent(clientUserAgent());
 		qApp->waitForTSL(fileName());
 		QString current = m_fileName;
 		size_t extendCount = 0;
+		auto keepAlive = FileDialog::keepAccessAlive(ContainerPath::get(*b), QFile::ReadOnly);
 		const auto signatures = b->signatures();
 		const bool timestampedContainer = std::any_of(signatures.cbegin(), signatures.cend(), [](const Signature *signature) {
 			return signature->profile() == "TimeStampToken";
@@ -447,6 +459,7 @@ bool DigiDoc::extend()
 			QString filename = FileDialog::getSaveFileName(Application::mainWindow(), QCoreApplication::translate("MainWindow", "Save file"), name, asics);
 			if(filename.isEmpty())
 				return false;
+			auto keepOutput = FileDialog::keepAccessAlive(filename);
 			auto original = std::exchange(b, std::move(extended));
 			if(!saveAs(filename))
 			{
@@ -779,11 +792,7 @@ bool DigiDoc::sign(const QString &city, const QString &state, const QString &zip
 			roles.push_back(to(role));
 		signer.setSignerRoles(roles);
 		signer.setProfile(Settings::DEFAULT_LTA ? "time-stamp-archive" : "time-stamp");
-		signer.setUserAgent(QStringLiteral("%1/%2 (%3) Devices: %4").arg(
-			 QCoreApplication::applicationName(),
-			 QCoreApplication::applicationVersion(),
-			 Common::applicationOs(),
-			 Common::drivers().join(',')).toUtf8().constData());
+		signer.setUserAgent(clientUserAgent());
 		qApp->waitForTSL( fileName() );
 		digidoc::Signature *s = b->sign(&signer);
 		return modified = waitFor([&] {
@@ -797,12 +806,6 @@ bool DigiDoc::sign(const QString &city, const QString &state, const QString &zip
 		QStringList causes = parseException(e, code);
 		switch(code)
 		{
-		case Exception::PINIncorrect:
-			WarningDialog::create()
-				->withTitle(tr("Failed to sign container"))
-				->withText(QCryptoBackend::errorString(QCryptoBackend::PinIncorrect))
-				->exec();
-			return sign(city, state, zip, country, role, signer);
 		case Exception::InvalidUrl:
 			WarningDialog::create()
 				->withTitle(tr("Failed to sign container"))
@@ -822,7 +825,7 @@ const QList<DigiDocSignature>& DigiDoc::signatures() const
 	return m_signatures;
 }
 
-ContainerState DigiDoc::state()
+ContainerState DigiDoc::state() const
 {
 	return containerState;
 }
