@@ -58,10 +58,12 @@ protected:
 private:
 	void addWidget(Item *widget, int index, QWidget *tabIndex = {});
 	void setRecipientTooltip();
+	void updateEmptyText();
 
 	QList<Item*> items;
 	QLabel *header = nullptr;
 	QWidget *topWidget = nullptr;
+	ListType listType = ItemFile;
 	const char *title = "";
 	const char *addTitle = "";
 	const char *headerText = "";

@@ -19,6 +19,12 @@ class PinLogin
 {
 	Q_DECLARE_TR_FUNCTIONS(PinLogin)
 public:
+	static void focusPin(QWidget *pin)
+	{
+		if(pin->isVisibleTo(pin->window()))
+			pin->setFocus();
+	}
+
 	template<class F>
 	static void selectToken(TokenData &selected, const QList<TokenData> &tokens, F &&usable)
 	{

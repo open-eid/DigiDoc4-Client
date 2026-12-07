@@ -51,7 +51,10 @@ border-radius: 3px;
 background-color: #2F70B6;
 }
 #infoPin {
-margin-top: 16px;
+margin-top: 40px;
+}
+#labelPin {
+margin-top: 40px;
 }
 #errorPin, #errorCodeMID, #errorPhone, #errorCodeSID, #errorCountry {
 color: #AD2A45;
@@ -244,7 +247,7 @@ background-color: #EDF1F6;
       <item>
        <layout class="QVBoxLayout" name="tabLayout">
         <property name="spacing">
-         <number>16</number>
+         <number>40</number>
         </property>
         <item>
          <widget class="QTabBar" name="tabs" native="true"/>
