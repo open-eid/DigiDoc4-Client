@@ -108,7 +108,7 @@ void ContainerPage::elideFileName()
 {
 	ui->containerFile->setText(QStringLiteral("<a href='#browse-Container' style='color:#215081'>%1</a>")
 		.arg(ui->containerFile->fontMetrics().elidedText(
-			FileDialog::normalized(fileName).toHtmlEscaped(), Qt::ElideMiddle, ui->containerFile->width())));
+			FileDialog::displayName(fileName).toHtmlEscaped(), Qt::ElideMiddle, ui->containerFile->width())));
 }
 
 bool ContainerPage::eventFilter(QObject *o, QEvent *e)
@@ -192,7 +192,7 @@ void ContainerPage::setHeader(const QString &file)
 {
 	fileName = QDir::toNativeSeparators (file);
 	window()->setWindowFilePath(fileName);
-	window()->setWindowTitle(file.isEmpty() ? tr("DigiDoc4 Client") : QFileInfo(file).fileName());
+	window()->setWindowTitle(file.isEmpty() ? tr("DigiDoc4 Client") : FileDialog::displayName(QFileInfo(file).fileName()));
 	elideFileName();
 }
 

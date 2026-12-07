@@ -66,7 +66,6 @@ class CDocumentModel final: public DocumentModel
 	Q_OBJECT
 public:
 	bool addFile(const QString &file, const QString &mime = QStringLiteral("application/octet-stream")) final;
-	QString data(int row) const final;
 	quint64 fileSize(int row) const final;
 	void open(int row) final;
 	bool removeRow(int row) final;
@@ -78,6 +77,7 @@ private:
 	Q_DISABLE_COPY(CDocumentModel)
 
 	QString containerName() const final;
+	QString rawName(int row) const final;
 	QString copy(int row, const QString &dst) const;
 
 	CryptoDoc::Private *d;

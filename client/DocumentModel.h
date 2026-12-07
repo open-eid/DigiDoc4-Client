@@ -4,6 +4,7 @@
 #pragma once
 
 #include <QObject>
+#include <QStringList>
 #include <QtCore/QTemporaryDir>
 
 #include <memory>
@@ -18,7 +19,8 @@ public:
 
 	virtual bool addFile(const QString &file, const QString &mime = QStringLiteral("application/octet-stream")) = 0;
 	virtual void copyModel(DocumentModel *model);
-	virtual QString data(int row) const = 0;
+	QString displayName(int row) const;
+	QString saveName(int row) const;
 	virtual quint64 fileSize(int row) const = 0;
 	virtual void open(int row);
 	virtual bool removeRow(int row) = 0;
@@ -33,8 +35,10 @@ signals:
 protected:
 	bool addFileCheck(const QString &container, const QFileInfo &file) const;
 	virtual QString containerName() const = 0;
-	void removeTempFile(const QString &file);
+	virtual QString rawName(int row) const = 0;
+	void removeTempFile(int row);
 
 private:
 	mutable std::unique_ptr<QTemporaryDir> m_tempDir;
+	mutable QStringList m_tempFiles;
 };

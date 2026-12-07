@@ -8,7 +8,6 @@
 #include "dialogs/FileDialog.h"
 #include "dialogs/WarningDialog.h"
 
-#include <QtCore/QCryptographicHash>
 #include <QtCore/QDir>
 #include <QtCore/QDirIterator>
 #include <QtCore/QFileInfo>
@@ -16,6 +15,16 @@
 #include <QtCore/QJsonObject>
 #include <QtCore/QUrl>
 #include <QtGui/QDesktopServices>
+
+QString DocumentModel::displayName(int row) const
+{
+	return FileDialog::displayName(rawName(row));
+}
+
+QString DocumentModel::saveName(int row) const
+{
+	return FileDialog::safeName(rawName(row));
+}
 
 void DocumentModel::clearTempFolder()
 {
@@ -26,42 +35,46 @@ void DocumentModel::clearTempFolder()
 			FileDialog::setReadOnly(it.next(), false);
 	}
 	m_tempDir.reset();
+	m_tempFiles.clear();
 }
 
 QString DocumentModel::saveTemp(int row) const
 {
+	if(row < 0 || row >= rowCount())
+		return {};
+	if(row < m_tempFiles.size() && QFileInfo(m_tempFiles.at(row)).isFile())
+		return m_tempFiles.at(row);
+
+	QString name = saveName(row);
+	if(name.isEmpty() || name == QLatin1String(".") || name == QLatin1String(".."))
+		return {};
 	if(!m_tempDir)
 		m_tempDir = std::make_unique<QTemporaryDir>(
 			QDir::tempPath() + QDir::separator() + QCoreApplication::applicationName() + QStringLiteral("_XXXXXX"));
 	if(!m_tempDir->isValid())
 		return {};
-	QString name = data(row);
-	QDir dir(m_tempDir->path());
-	QString folder = QFileInfo(name).path();
-	if(folder != QLatin1String("."))
-	{
-		QString hash = QCryptographicHash::hash(folder.toUtf8(), QCryptographicHash::Sha256).left(8).toHex();
-		dir.mkpath(hash);
-		dir = QDir(dir.filePath(hash));
-	}
-	QString path = dir.filePath(FileDialog::safeName(name));
-	if(QFileInfo::exists(path))
-		return path;
-	return save(row, path);
+
+	// Different entries can have the same sanitized name.
+	QTemporaryDir entryDir(m_tempDir->filePath(QStringLiteral("XXXXXX")));
+	if(!entryDir.isValid())
+		return {};
+	QString path = save(row, entryDir.filePath(name));
+	if(path.isEmpty())
+		return {};
+	entryDir.setAutoRemove(false);
+	if(row >= m_tempFiles.size())
+		m_tempFiles.resize(row + 1);
+	m_tempFiles[row] = path;
+	return path;
 }
 
-void DocumentModel::removeTempFile(const QString &file)
+void DocumentModel::removeTempFile(int row)
 {
-	if(!m_tempDir)
+	if(row < 0 || row >= m_tempFiles.size())
 		return;
-	QDir dir(m_tempDir->path());
-	QString folder = QFileInfo(file).path();
-	if(folder != QLatin1String("."))
-	{
-		QString hash = QCryptographicHash::hash(folder.toUtf8(), QCryptographicHash::Sha256).left(8).toHex();
-		dir = QDir(dir.filePath(hash));
-	}
-	QString path = dir.filePath(FileDialog::safeName(file));
+	QString path = m_tempFiles.takeAt(row);
+	if(path.isEmpty())
+		return;
 	FileDialog::setReadOnly(path, false);
 	QFile::remove(path);
 }
@@ -73,7 +86,7 @@ bool DocumentModel::addFileCheck(const QString &container, const QFileInfo &file
 	{
 		WarningDialog::create()
 			->withTitle(tr("Cannot add container to same container"))
-			->withText(FileDialog::normalized(container))
+			->withText(FileDialog::displayName(container))
 			->setCancelText(WarningDialog::Cancel)
 			->open();
 		return false;
@@ -83,18 +96,18 @@ bool DocumentModel::addFileCheck(const QString &container, const QFileInfo &file
 	{
 		WarningDialog::create()
 			->withTitle(tr("Cannot add empty file to the container"))
-			->withText(FileDialog::normalized(file.absoluteFilePath()))
+			->withText(FileDialog::displayName(file.absoluteFilePath()))
 			->open();
 		return false;
 	}
 	QString fileName = file.fileName();
 	for(int row = 0; row < rowCount(); row++)
 	{
-		if(fileName == data(row))
+		if(fileName == rawName(row))
 		{
 			WarningDialog::create()
 				->withTitle(tr("File is already in container"))
-				->withText(FileDialog::normalized(fileName))
+				->withText(FileDialog::displayName(fileName))
 				->open();
 			return false;
 		}
@@ -118,7 +131,7 @@ void DocumentModel::open(int row)
 #else
 	auto allowedExts = defaultArray;
 #endif
-	if(!allowedExts.contains(QJsonValue(QFileInfo(data(row)).suffix().toLower())))
+	if(!allowedExts.contains(QJsonValue(QFileInfo(saveName(row)).suffix().toLower())))
 	{
 		WarningDialog::create()
 			->withTitle(tr("Failed to open file"))
@@ -149,5 +162,8 @@ void DocumentModel::copyModel(DocumentModel *model)
 		addFile(path);
 	}
 	if(!m_tempDir)
+	{
 		m_tempDir = std::exchange(model->m_tempDir, nullptr);
+		model->m_tempFiles.clear();
+	}
 }
