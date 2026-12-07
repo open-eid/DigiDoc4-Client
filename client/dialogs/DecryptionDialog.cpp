@@ -35,8 +35,7 @@ DecryptionDialog::DecryptionDialog(const CKey &key, const QString &recipient, QW
 
 	ui->noCardIcon->load(QStringLiteral(":/images/icon_IDkaart_red.svg"));
 	updateCards();
-	if(ui->pin->isVisibleTo(this))
-		ui->pin->setFocus();
+	PinLogin::focusPin(ui->pin);
 	connect(qApp->cryptoManager(), &QCryptoManager::cacheChanged, this, &DecryptionDialog::updateCards);
 	connect(ui->pin, &QLineEdit::textEdited, this, [this] {
 		PinLogin::clearError(ui);
@@ -106,6 +105,7 @@ void DecryptionDialog::updateCards()
 		auto *w = new CardListItem(ui->cardListContainer);
 		w->update(token, token == m_selectedToken, checkValidity);
 		connect(w, &CardListItem::selected, this, &DecryptionDialog::updateSelection);
+		connect(w, &CardListItem::clicked, this, [this] { PinLogin::focusPin(ui->pin); });
 		ui->cardListContainer->layout()->addWidget(w);
 		w->show();
 		any = true;

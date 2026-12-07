@@ -1368,6 +1368,12 @@ image: url(:/images/icon_radio_check_active.svg);
        </item>
        <item row="1" column="0">
         <widget class="QLabel" name="eidImage1">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
          <property name="minimumSize">
           <size>
            <width>0</width>
@@ -1451,6 +1457,12 @@ image: url(:/images/icon_radio_check_active.svg);
        </item>
        <item row="1" column="1">
         <widget class="QLabel" name="eidImage3">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Ignored" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
          <property name="minimumSize">
           <size>
            <width>0</width>
