@@ -7,10 +7,6 @@
 
 #include <QDialog>
 
-namespace Ui {
-	class SignatureDialog;
-}
-
 class QDateTime;
 class QLabel;
 class QTreeWidget;
@@ -22,17 +18,11 @@ class SignatureDialog final : public QDialog
 
 public:
 	explicit SignatureDialog(const DigiDocSignature &signature, QWidget *parent = nullptr);
-	~SignatureDialog() final;
 
 private:
-	static QPushButton *itemButton(const QString &text, QTreeWidget *view);
-	static QLabel *itemLabel(const QString &text, QTreeWidget *view);
-	void addItem(QTreeWidget *view, const QString &variable, QWidget *value);
-	void addItem(QTreeWidget *view, const QString &variable, const QString &value);
-	void addItem(QTreeWidget *view, const QString &variable, const QDateTime &value);
-	void addItem(QTreeWidget *view, const QString &variable, SslCertificate cert);
-	void addItem(QTreeWidget *view, const QString &variable, const QUrl &url);
-
-	DigiDocSignature s;
-	Ui::SignatureDialog *d;
+	static QLabel *itemLabel(const QString &text);
+	static void addItem(QTreeWidget *view, const QString &variable, QWidget *value);
+	static void addItem(QTreeWidget *view, const QString &variable, const QString &value);
+	static void addItem(QTreeWidget *view, const QString &variable, const QDateTime &value);
+	static void addItem(QTreeWidget *view, const QString &variable, SslCertificate cert);
 };
