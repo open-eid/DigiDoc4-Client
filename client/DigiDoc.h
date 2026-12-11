@@ -136,7 +136,7 @@ public:
 		const QString &role,
 		digidoc::Signer &signer);
 	const QList<DigiDocSignature>& signatures() const;
-	ContainerState state();
+	ContainerState state() const;
 	const QList<DigiDocSignature>& timestamps() const;
 
 	static QStringList parseException(const digidoc::Exception &e,
