@@ -140,16 +140,14 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
 
 if( APPLE )
 	file(GLOB RESOURCE_FILES mac/*.icns mac/*.lproj)
-	target_sources(${PROJECT_NAME} PRIVATE ${RESOURCE_FILES} Application_mac.mm MacMenuBar.cpp MacMenuBar.h dialogs/CertificateDetails_mac.mm)
+	find_library(PKCS11_MODULE NAMES opensc-pkcs11.so HINTS /Library/OpenSC/lib REQUIRED)
+	target_sources(${PROJECT_NAME} PRIVATE ${RESOURCE_FILES} ${PKCS11_MODULE} Application_mac.mm MacMenuBar.cpp MacMenuBar.h dialogs/CertificateDetails_mac.mm)
 	set_source_files_properties(${RESOURCE_FILES} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
-	set_source_files_properties( Application_mac.mm dialogs/CertificateDetails_mac.mm PROPERTIES COMPILE_FLAGS "-fobjc-arc" )
-	target_link_libraries(${PROJECT_NAME} "-framework QuickLookUI" "-framework Security" "-fobjc-arc")
-	find_library(PKCS11_MODULE NAMES opensc-pkcs11.so HINTS /Library/OpenSC/lib)
-	add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-		COMMAND cp -a ${PKCS11_MODULE} $<TARGET_FILE_DIR:${PROJECT_NAME}>
-		COMMAND mkdir -p $<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/PlugIns
-		COMMAND cp -a $<TARGET_BUNDLE_DIR:DigiDocQL> $<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/PlugIns
-	)
+	set_source_files_properties(${PKCS11_MODULE} PROPERTIES MACOSX_PACKAGE_LOCATION PlugIns)
+	set_source_files_properties(Application_mac.mm dialogs/CertificateDetails_mac.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+	target_link_libraries(${PROJECT_NAME} $<LINK_LIBRARY:FRAMEWORK,QuickLookUI,Security>)
+	set_target_properties(DigiDocQL PROPERTIES RUNTIME_OUTPUT_DIRECTORY $<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/PlugIns)
+	add_dependencies(${PROJECT_NAME} DigiDocQL)
 	add_custom_target(macdeployqt DEPENDS ${PROJECT_NAME}
 		COMMAND Qt::macdeployqt $<TARGET_BUNDLE_DIR:${PROJECT_NAME}>
 		COMMAND rm -rf $<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/PlugIns/networkinformation
@@ -164,7 +162,7 @@ if( APPLE )
 	)
 	add_custom_target(codesign DEPENDS ${PROJECT_NAME}
 		COMMAND codesign -f -s "Developer ID Application: ${SIGNCERT}"
-			$<TARGET_FILE_DIR:${PROJECT_NAME}>/*.*
+			$<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/PlugIns/opensc-pkcs11.so
 			$<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/Frameworks/digidocpp.framework/Libraries/*
 			$<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/Frameworks/*.framework
 			$<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/PlugIns/*/*.dylib
@@ -172,12 +170,12 @@ if( APPLE )
 			--entitlements ${CMAKE_SOURCE_DIR}/extensions/DigiDocQL/DigiDocQL.entitlements
 			$<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/PlugIns/DigiDocQL.appex
 		COMMAND codesign -f --options runtime -s "Developer ID Application: ${SIGNCERT}"
-			--entitlements ${CMAKE_SOURCE_DIR}/${PROJECT_NAME}.eToken.entitlements
+			--entitlements ${CMAKE_SOURCE_DIR}/${PROJECT_NAME}.DeveloperID.entitlements
 			$<TARGET_BUNDLE_DIR:${PROJECT_NAME}>
 	)
 	add_custom_target(productbuild DEPENDS ${PROJECT_NAME}
 		COMMAND codesign -f -s "Apple distribution: ${SIGNCERT}"
-			$<TARGET_FILE_DIR:${PROJECT_NAME}>/*.*
+			$<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/PlugIns/opensc-pkcs11.so
 			$<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/Frameworks/digidocpp.framework/Libraries/*
 			$<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/Frameworks/*.framework
 			$<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/PlugIns/*/*.dylib
