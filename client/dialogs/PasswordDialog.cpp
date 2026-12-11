@@ -64,6 +64,8 @@ void
 PasswordDialog::setLabel(const QString& label)
 {
 	ui->labelLine->setText(label);
+	ui->labelLabel->setHidden(label.isEmpty());
+	ui->labelLine->setHidden(label.isEmpty());
 }
 
 QString

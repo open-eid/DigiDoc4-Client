@@ -368,6 +368,9 @@ font-weight: 400;
            <property name="spacing">
             <number>6</number>
            </property>
+           <property name="topMargin">
+            <number>12</number>
+           </property>
            <item>
             <widget class="QLabel" name="labelPin">
              <property name="minimumSize">
