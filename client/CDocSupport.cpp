@@ -24,6 +24,7 @@
 #include "dialogs/FileDialog.h"
 #include "effects/FadeInNotification.h"
 #include <cdoc/CDocReader.h>
+#include <cdoc/Filename.h>
 #include <digidocpp/Conf.h>
 #include <cdoc/Lock.h>
 #include <cdoc/Recipient.h>
@@ -584,7 +585,7 @@ StreamListSource::next(std::string& name, int64_t& size)
 	++_current;
 	if (_current >= _files.size()) return libcdoc::END_OF_STREAM;
 	_files[_current].data->seek(0);
-	name = _files[_current].name;
+	name = libcdoc::deduplicateFilename(_names, libcdoc::repairFilename(_files[_current].name));
 	size = _files[_current].size;
 	return libcdoc::OK;
 }
