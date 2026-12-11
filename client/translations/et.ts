@@ -629,7 +629,7 @@
     </message>
     <message>
         <source>The container contains too many files.</source>
-        <translation>Konteiner sisaldab liiga palju faile.</translation>
+        <translation>Ümbrik sisaldab liiga palju faile.</translation>
     </message>
     <message>
         <source>No keys specified</source>
@@ -641,7 +641,7 @@
     </message>
     <message>
         <source>The container requires more temporary disk space than the application can safely use.</source>
-        <translation>Konteiner vajab rohkem ajutist kettaruumi, kui rakendus saab turvaliselt kasutada.</translation>
+        <translation>Ümbrik vajab rohkem ajutist kettaruumi, kui rakendus saab turvaliselt kasutada.</translation>
     </message>
     <message>
         <source>Please check your internet connection and network settings.</source>
