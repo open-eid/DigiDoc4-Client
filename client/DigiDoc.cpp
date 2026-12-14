@@ -48,15 +48,6 @@ struct ContainerPath: public Container
 static std::string to(const QString &str) { return str.toStdString(); }
 static QString from(const std::string &str) { return FileDialog::normalized(QString::fromStdString(str)); }
 
-static std::string clientUserAgent()
-{
-	return QStringLiteral("%1/%2 (%3) Devices: %4").arg(
-		QCoreApplication::applicationName(),
-		QCoreApplication::applicationVersion(),
-		Common::applicationOs(),
-		Common::drivers().join(',')).toStdString();
-}
-
 struct ServiceConfirmation final: public ContainerOpenCB
 {
 	QWidget *parent = nullptr;
@@ -440,7 +431,7 @@ bool DigiDoc::extend()
 	QWidget *parent = parentWidget();
 	try {
 		ExtendSigner signer;
-		signer.setUserAgent(clientUserAgent());
+		signer.setUserAgent(Common::userAgent(true).constData());
 		qApp->waitForTSL(fileName());
 		QString current = m_fileName;
 		size_t extendCount = 0;
@@ -792,7 +783,7 @@ bool DigiDoc::sign(const QString &city, const QString &state, const QString &zip
 			roles.push_back(to(role));
 		signer.setSignerRoles(roles);
 		signer.setProfile(Settings::DEFAULT_LTA ? "time-stamp-archive" : "time-stamp");
-		signer.setUserAgent(clientUserAgent());
+		signer.setUserAgent(Common::userAgent(true).constData());
 		qApp->waitForTSL( fileName() );
 		digidoc::Signature *s = b->sign(&signer);
 		return modified = waitFor([&] {
