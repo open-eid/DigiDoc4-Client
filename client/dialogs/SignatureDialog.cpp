@@ -65,7 +65,7 @@ SignatureDialog::SignatureDialog(const DigiDocSignature &s, QWidget *parent)
 				"therefore it is not protected against forgery or alteration.") :
 			tr("The signature is valid, but the container has a specific feature. Usually, this feature has arisen accidentally "
 				"when containers were created. However, as it is not possible to edit a container without invalidating the signature, "
-				"<a href='https://www.id.ee/en/article/digital-signing-and-electronic-signatures/'>a warning</a> is displayed."));
+				"<a href='https://www.id.ee/en/help-and-instructions/signing-id-software/user-guides#different-levels-of-'>a warning</a> is displayed."));
 		break;
 	case DigiDocSignature::NonQSCD:
 		setNotice(QT_TRANSLATE_NOOP("SignatureItem", "Restrictions"), tr(
@@ -80,7 +80,7 @@ SignatureDialog::SignatureDialog(const DigiDocSignature &s, QWidget *parent)
 		setInvalid(isTS ? "Timestamp is unknown" : "Signature is unknown", tr(
 			"Signature status is displayed \"unknown\" if you don't have all validity confirmation "
 			"service certificates and/or certificate authority certificates installed into your computer "
-			"(<a href='https://www.id.ee/en/article/digidoc4-client-error-ocsp-responder-is-not-trusted-no-certificate-for-this-responder-in-local-certstore/'>additional information</a>)."));
+			"(<a href='https://www.id.ee/en/help-and-instructions/installing-and-using-software/troubleshooting#digidoc4'>additional information</a>)."));
 		break;
 	}
 	bool noError = d->error->toPlainText().isEmpty();

@@ -119,7 +119,7 @@ MobileProgress::MobileProgress(const SigningProgressUI &pui)
 				return returnError(tr("Failed to send request. The number of unsuccesful request from this IP address has been exceeded. Please try again later."));
 			case 429:
 				return returnError(tr("The limit for %1 digital signatures per month has been reached. "
-					"<a href=\"https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/\">Additional information</a>").arg(tr("mobile-ID")), {}, true);
+					"<a href=\"https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits\">Additional information</a>").arg(tr("mobile-ID")), {}, true);
 			case 580:
 				return returnError(tr("Failed to send request. A valid session is associated with this personal code. "
 					"It is not possible to start a new signing before the current session expires. Please try again later."));
