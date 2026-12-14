@@ -45,8 +45,7 @@ add_executable(${PROJECT_NAME} WIN32 MACOSX_BUNDLE
 	DateTime.cpp
 	DateTime.h
 	Diagnostics.cpp
-	Diagnostics_win.cpp
-	Diagnostics_unix.cpp
+	$<IF:$<PLATFORM_ID:Windows>,Diagnostics_win.cpp,Diagnostics_unix.cpp>
 	Diagnostics.h
 	DiagnosticsTask.cpp
 	DiagnosticsTask.h
@@ -85,16 +84,14 @@ add_executable(${PROJECT_NAME} WIN32 MACOSX_BUNDLE
 	Utils.h
 )
 if(WIN32)
-	set_source_files_properties(Diagnostics_unix.cpp PROPERTIES HEADER_FILE_ONLY TRUE)
 	target_sources(${PROJECT_NAME} PRIVATE Application_win.cpp)
 	target_link_libraries(${PROJECT_NAME} windowsapp)
-else()
-	set_source_files_properties(Diagnostics_win.cpp PROPERTIES HEADER_FILE_ONLY TRUE)
 endif()
 qt_add_translations(${PROJECT_NAME} TS_FILES
 	translations/en.ts
 	translations/et.ts
 	../common/translations/qtbase_et.ts
+	SOURCES Diagnostics_win.cpp Diagnostics_unix.cpp MacMenuBar.cpp
 	RESOURCE_PREFIX /translations
 	LUPDATE_OPTIONS -locations none
 )
@@ -142,9 +139,9 @@ if( APPLE )
 	file(GLOB RESOURCE_FILES mac/*.icns mac/*.lproj)
 	target_sources(${PROJECT_NAME} PRIVATE ${RESOURCE_FILES} Application_mac.mm MacMenuBar.cpp MacMenuBar.h dialogs/CertificateDetails_mac.mm)
 	set_source_files_properties(${RESOURCE_FILES} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
-	set_source_files_properties( Application_mac.mm dialogs/CertificateDetails_mac.mm PROPERTIES COMPILE_FLAGS "-fobjc-arc" )
-	target_link_libraries(${PROJECT_NAME} "-framework QuickLookUI" "-framework Security" "-fobjc-arc")
-	find_library(PKCS11_MODULE NAMES opensc-pkcs11.so HINTS /Library/OpenSC/lib)
+	set_source_files_properties(Application_mac.mm dialogs/CertificateDetails_mac.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+	target_link_libraries(${PROJECT_NAME} $<LINK_LIBRARY:FRAMEWORK,QuickLookUI,Security>)
+	find_library(PKCS11_MODULE NAMES opensc-pkcs11.so HINTS /Library/OpenSC/lib REQUIRED)
 	add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
 		COMMAND cp -a ${PKCS11_MODULE} $<TARGET_FILE_DIR:${PROJECT_NAME}>
 		COMMAND mkdir -p $<TARGET_BUNDLE_CONTENT_DIR:${PROJECT_NAME}>/PlugIns
@@ -244,11 +241,6 @@ elseif(WIN32)
 	set(PLATFORM $ENV{PLATFORM})
 	configure_file(${CMAKE_SOURCE_DIR}/AppxManifest.xml.cmake ${CMAKE_BINARY_DIR}/AppxManifest.xml.in)
 	file(GENERATE OUTPUT ${CMAKE_BINARY_DIR}/AppxManifest.xml INPUT ${CMAKE_BINARY_DIR}/AppxManifest.xml.in)
-	if(PLATFORM STREQUAL "x86")
-		set(OPENSSL_SUFFIX "")
-	else()
-		set(OPENSSL_SUFFIX "-${PLATFORM}")
-	endif()
 	set(QT_PATHS ${QT_BASE_DIR}/bin/qtpaths.exe)
 	if(EXISTS ${QT_BASE_DIR}/bin/host-qtpaths.bat)
 		set(QT_PATHS ${QT_BASE_DIR}/bin/host-qtpaths.bat)
@@ -261,9 +253,9 @@ elseif(WIN32)
 		COMMAND ${CMAKE_COMMAND} -E copy AppxManifest.xml appx
 		COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:${PROJECT_NAME}> appx
 		COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:EsteidShellExtensionV2> appx
-		COMMAND ${CMAKE_COMMAND} -E copy ${LIBS_PATH}/libcrypto-3${OPENSSL_SUFFIX}.dll appx
-		COMMAND ${CMAKE_COMMAND} -E copy ${LIBS_PATH}/libssl-3${OPENSSL_SUFFIX}.dll appx
-		COMMAND ${CMAKE_COMMAND} -E copy ${LIBS_PATH}/z$<$<CONFIG:Debug>:d>.dll appx
+		COMMAND ${CMAKE_COMMAND} -E copy ${LIBS_PATH}/libcrypto-3-${PLATFORM}.dll appx
+		COMMAND ${CMAKE_COMMAND} -E copy ${LIBS_PATH}/libssl-3-${PLATFORM}.dll appx
+		COMMAND ${CMAKE_COMMAND} -E copy ${LIBS_PATH}/libz$<$<CONFIG:Debug>:d>.dll appx
 		COMMAND ${CMAKE_COMMAND} -E copy ${LIBS_PATH}/libxml2.dll appx
 		COMMAND ${CMAKE_COMMAND} -E copy ${LIBS_PATH}/libxmlsec1.dll appx
 		COMMAND ${CMAKE_COMMAND} -E copy ${LIBS_PATH}/libxmlsec1-openssl.dll appx
@@ -271,7 +263,7 @@ elseif(WIN32)
 		COMMAND ${CMAKE_COMMAND} -E copy ${LIBS_PATH}/digidocpp.conf appx
 		COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_SOURCE_DIR}/Assets appx/Assets
 		COMMAND ${CMAKE_COMMAND} -E copy_directory ${LIBS_PATH}/schema appx/schema
-		COMMAND Qt::windeployqt --no-translations --no-compiler-runtime --no-patchqt --force-openssl --qtpaths ${QT_PATHS}
+		COMMAND Qt::windeployqt --no-translations --no-compiler-runtime --no-opengl-sw --no-patchqt --force-openssl --qtpaths ${QT_PATHS}
 			--skip-plugin-types generic,networkinformation,iconengines --exclude-plugins qjpeg,qico,qgif,qcertonlybackend,qschannelbackend appx
 		COMMAND ${CMAKE_COMMAND} -E copy ${LIBS_PATH}/digidoc-tool.exe appx
 		COMMAND makeappx.exe pack -d appx -p ${MSI_FILE}.appx
@@ -284,8 +276,6 @@ elseif(WIN32)
 		VERBATIM
 	)
 else()
-	find_package( Threads REQUIRED )
-	target_link_libraries(${PROJECT_NAME} Threads::Threads )
 	configure_file( qdigidoc4.1.cmake qdigidoc4.1 )
 	install(TARGETS ${PROJECT_NAME} DESTINATION ${CMAKE_INSTALL_BINDIR})
 	install( FILES ${CMAKE_CURRENT_BINARY_DIR}/qdigidoc4.1 DESTINATION ${CMAKE_INSTALL_MANDIR}/man1 )

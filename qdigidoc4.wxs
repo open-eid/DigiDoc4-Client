@@ -1,16 +1,12 @@
 <!-- SPDX-FileCopyrightText: Estonian Information System Authority -->
 <!-- SPDX-License-Identifier: LGPL-2.1-or-later -->
-<?if $(sys.BUILDARCH) = x86 ?>
-  <?define OpenSSLSuffix = "" ?>
-<?else?>
-  <?define OpenSSLSuffix = "-$(sys.BUILDARCH)" ?>
+<?if $(env.VisualStudioVersion) = "18.0" ?>
+<?define VCVER = "145" ?>
+<?elseif $(env.VisualStudioVersion) = "17.0" ?>
+<?define VCVER = "143" ?>
 <?endif?>
 
-<?if $(env.VisualStudioVersion) = "17.0" ?>
-<?define VCVER = "143" ?>
-<?elseif $(env.VisualStudioVersion) = "16.0" ?>
-<?define VCVER = "142" ?>
-<?endif?>
+<?define PowerShell = '"[System64Folder]WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -Command' ?>
 
 <?if $(var.qt_suffix) = "d" ?>
 <?define VCPATH = "$(env.VCTOOLSREDISTDIR)\Debug_NonRedist\$(sys.BUILDARCH)\Microsoft.VC$(var.VCVER).DebugCRT" ?>
@@ -28,12 +24,12 @@
     <Property Id="DESKTOP_SHORTCUT" Value="0" />
     <MajorUpgrade AllowSameVersionUpgrades="yes" Schedule="afterInstallInitialize" DowngradeErrorMessage=
         "A newer version of [ProductName] is already installed. If you are trying to downgrade, please uninstall the newer version first." />
-    <Launch Condition="Installed OR (VersionNT &gt;= 601)" Message="[ProductName] requires Windows 7 or higher." />
+    <Launch Condition="Installed OR (VersionNT &gt;= 603)" Message="[ProductName] requires Windows 10 or later." />
     <ui:WixUI Id="WixUI_Minimal2" />
 
     <!-- Shell extension registration -->
     <SetProperty Id="RegisterShellExtMsixCurrentUser"
-        Value="&quot;[System64Folder]WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -Command &quot;Add-AppxPackage -Path '[INSTALLFOLDER]DigiDoc4Shell.msix' -ExternalLocation '[INSTALLFOLDER]'&quot;"
+        Value="$(var.PowerShell) &quot;Add-AppxPackage -Path '[INSTALLFOLDER]DigiDoc4Shell.msix' -ExternalLocation '[INSTALLFOLDER]'&quot;"
         Before="RegisterShellExtMsixCurrentUser"
         Sequence="execute" />
     <CustomAction Id="RegisterShellExtMsixCurrentUser"
@@ -43,7 +39,7 @@
         Impersonate="yes"
         Return="ignore" />
     <SetProperty Id="RegisterShellExtTask"
-        Value="&quot;[System64Folder]WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -Command &quot;Register-ScheduledTask -Force -TaskName DigiDoc4ShellExt -Action (New-ScheduledTaskAction -Execute '%SystemRoot%\System32\conhost.exe' -Argument '--headless %SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -Command \&quot;Add-AppxPackage -Path ''[INSTALLFOLDER]DigiDoc4Shell.msix'' -ExternalLocation ''[INSTALLFOLDER]'' -ErrorAction SilentlyContinue\&quot;') -Trigger (New-ScheduledTaskTrigger -AtLogOn) -Principal (New-ScheduledTaskPrincipal -GroupId Users -RunLevel Limited) -Settings (New-ScheduledTaskSettingsSet -Hidden)&quot;"
+        Value="$(var.PowerShell) &quot;Register-ScheduledTask -Force -TaskName DigiDoc4ShellExt -Action (New-ScheduledTaskAction -Execute '%SystemRoot%\System32\conhost.exe' -Argument '--headless %SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -Command \&quot;Add-AppxPackage -Path ''[INSTALLFOLDER]DigiDoc4Shell.msix'' -ExternalLocation ''[INSTALLFOLDER]'' -ErrorAction SilentlyContinue\&quot;') -Trigger (New-ScheduledTaskTrigger -AtLogOn) -Principal (New-ScheduledTaskPrincipal -GroupId Users -RunLevel Limited) -Settings (New-ScheduledTaskSettingsSet -Hidden)&quot;"
         Before="RegisterShellExtTask"
         Sequence="execute" />
     <CustomAction Id="RegisterShellExtTask"
@@ -53,7 +49,7 @@
         Impersonate="no"
         Return="ignore" />
     <SetProperty Id="UnregisterShellExtMsix"
-        Value="&quot;[System64Folder]WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -Command &quot;Unregister-ScheduledTask -TaskName DigiDoc4ShellExt -Confirm:$false -ErrorAction SilentlyContinue; Get-AppxPackage -Name RiigiInfossteemiAmet.DigiDoc4ShellExt -AllUsers | Remove-AppxPackage -AllUsers&quot;"
+        Value="$(var.PowerShell) &quot;Unregister-ScheduledTask -TaskName DigiDoc4ShellExt -Confirm:$false -ErrorAction SilentlyContinue; Get-AppxPackage -Name RiigiInfossteemiAmet.DigiDoc4ShellExt -AllUsers | Remove-AppxPackage -AllUsers&quot;"
         Before="UnregisterShellExtMsix"
         Sequence="execute" />
     <CustomAction Id="UnregisterShellExtMsix"
@@ -110,7 +106,7 @@
         <File Source="$(var.shellext_v2)" />
         <File Source="$(var.shellext_msix)" Name="DigiDoc4Shell.msix" />
         <Files Subdirectory="Assets" Include="$(var.assets_path)\*.png" />
-        <File Name="z$(var.qt_suffix).dll" />
+        <Files Include="$(var.libs_path)\*z$(var.qt_suffix).dll" />
         <File Name="libxml2.dll" />
         <File Name="libxmlsec1.dll" />
         <File Name="libxmlsec1-openssl.dll" />
@@ -119,15 +115,13 @@
         <File Name="digidocpp.conf" />
         <Files Subdirectory="schema" Include="$(var.libs_path)\schema\*.xsd" />
 <?ifdef var.qt_path ?>
-        <File Name="libcrypto-3$(var.OpenSSLSuffix).dll" />
-        <File Name="libssl-3$(var.OpenSSLSuffix).dll" />
+        <File Name="libcrypto-3-$(sys.BUILDARCH).dll" />
+        <File Name="libssl-3-$(sys.BUILDARCH).dll" />
         <File Source="$(var.VCPATH)\msvcp140$(var.qt_suffix).dll" />
         <File Source="$(var.VCPATH)\msvcp140_1$(var.qt_suffix).dll" />
         <File Source="$(var.VCPATH)\msvcp140_2$(var.qt_suffix).dll" />
         <File Source="$(var.VCPATH)\vcruntime140$(var.qt_suffix).dll" />
-<?if $(sys.BUILDARCH) != x86 ?>
         <File Source="$(var.VCPATH)\vcruntime140_1$(var.qt_suffix).dll" />
-<?endif?>
         <File Source="$(var.qt_path)\Qt6Core$(var.qt_suffix).dll" />
         <File Source="$(var.qt_path)\Qt6Gui$(var.qt_suffix).dll" />
         <File Source="$(var.qt_path)\Qt6Network$(var.qt_suffix).dll" />
@@ -135,10 +129,6 @@
         <File Source="$(var.qt_path)\Qt6Svg$(var.qt_suffix).dll" />
         <File Source="$(var.qt_path)\Qt6Widgets$(var.qt_suffix).dll" />
         <File Source="$(var.qt_path)\Qt6SvgWidgets$(var.qt_suffix).dll" />
-<?if $(sys.BUILDARCH) != arm64 ?>
-        <File Source="$(var.qt_path)\D3DCompiler_47.dll" />
-        <File Source="$(var.qt_path)\opengl32sw.dll" />
-<?endif?>
         <File Subdirectory="platforms" Source="$(var.qt_path)\..\plugins\platforms\qwindows$(var.qt_suffix).dll" />
         <File Subdirectory="tls" Source="$(var.qt_path)\..\plugins\tls\qopensslbackend$(var.qt_suffix).dll" />
         <File Subdirectory="styles" Source="$(var.qt_path)\..\plugins\styles\qmodernwindowsstyle$(var.qt_suffix).dll" />
