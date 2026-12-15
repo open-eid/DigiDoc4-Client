@@ -493,6 +493,19 @@ libcdoc::result_t TempListConsumer::write(const uint8_t *src, size_t size) noexc
 		std::cmp_greater(size, uint64_t(_declared - file.size))))
 		return reject(Rejection::Overrun, libcdoc::DATA_FORMAT_ERROR);
 
+	if(_in_memory && size > MAX_MEMORY_SIZE - _memory_used)
+	{
+		if(exceedsDiskBudget(size_t(file.size) + size))
+			return reject(Rejection::Disk, libcdoc::OUTPUT_ERROR);
+		auto tmp = std::make_unique<QTemporaryFile>();
+		if(!tmp->open() || tmp->write(static_cast<QBuffer*>(file.data.get())->data()) != file.size)
+			return libcdoc::OUTPUT_ERROR;
+		_memory_used -= size_t(file.size);
+		_disk_used += size_t(file.size);
+		file.data = std::move(tmp);
+		_in_memory = false;
+	}
+
 	if(!_in_memory && exceedsDiskBudget(size)) {
 		return reject(Rejection::Disk, libcdoc::OUTPUT_ERROR);
 	}
@@ -532,10 +545,11 @@ TempListConsumer::open(const std::string& name, int64_t size)
 
 	IOEntry io({std::move(truncated), "application/octet-stream", 0, {}});
 	// Buffer in memory only while the shared budget has room for the whole
-	// entry; everything else, including entries of undeclared size, spills to a
-	// temporary file.
+	// entry; larger entries go to a temporary file. Entries of undeclared size,
+	// such as CDoc1 payloads, start in memory and move to disk in write().
 	_declared = size;
-	_in_memory = size >= 0 && std::cmp_less_equal(size, MAX_MEMORY_SIZE - _memory_used);
+	_in_memory = size < 0 ? _memory_used < MAX_MEMORY_SIZE :
+		std::cmp_less_equal(size, MAX_MEMORY_SIZE - _memory_used);
 	if(!_in_memory && size >= 0 && exceedsDiskBudget(size_t(size)))
 		return reject(Rejection::Disk, libcdoc::OUTPUT_ERROR);
 	if(_in_memory)
