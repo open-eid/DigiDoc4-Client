@@ -405,7 +405,7 @@ Application::Application( int &argc, char **argv )
 	d->lockFile = Common::acquireInstanceLock(args);
 	if(!d->lockFile)
 		return;
-	if(!Common::startLocalServer(this, [this](const QStringList &msg) {
+	if(d->lockFile->isLocked() && !Common::startLocalServer(this, [this](const QStringList &msg) {
 		QStringList params;
 		params.reserve(msg.size());
 		for(const QString &param: msg)
