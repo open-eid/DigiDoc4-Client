@@ -118,6 +118,7 @@
         <File Name="libcrypto-3-$(sys.BUILDARCH).dll" />
         <File Name="libssl-3-$(sys.BUILDARCH).dll" />
         <File Source="$(var.VCPATH)\msvcp140$(var.qt_suffix).dll" />
+        <File Source="$(var.VCPATH)\msvcp140$(var.qt_suffix)_atomic_wait.dll" />
         <File Source="$(var.VCPATH)\msvcp140_1$(var.qt_suffix).dll" />
         <File Source="$(var.VCPATH)\msvcp140_2$(var.qt_suffix).dll" />
         <File Source="$(var.VCPATH)\vcruntime140$(var.qt_suffix).dll" />
