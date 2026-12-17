@@ -251,7 +251,7 @@ public:
 						"Trust Service status List is used for digital signature validation. "
 						"Please check your internet connection and make sure you have the latest ID-software version "
 						"installed. An expired Trust Service List (TSL) will be used for signature validation. "
-						"<a href=\"https://www.id.ee/en/article/digidoc4-message-updating-the-list-of-trusted-certificates-was-unsuccessful/\">Additional information</a>"))
+						"<a href=\"https://www.id.ee/en/help-and-instructions/installing-and-using-software/troubleshooting#digidoc4-message-up\">Additional information</a>"))
 					->open();
 			});
 		}
@@ -443,7 +443,7 @@ Application::Application( int &argc, char **argv )
 			dlg = WarningDialog::create()
 				->withTitle(tr("This version of ID-software on your computer is unsupported"))
 				->withRichText(tr("DigiDoc4 Client cannot be used until you update ID-software. "
-					"Install new ID-software from <a href=\"https://www.id.ee/en/article/install-id-software/\">www.id.ee</a>. "
+					"Install new ID-software from <a href=\"https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application\">www.id.ee</a>. "
 					"macOS users can download the latest ID-software version from the "
 					"<a href=\"https://itunes.apple.com/ee/developer/ria/id556524921?mt=12\">Mac App Store</a>."));
 			connect(dlg, &WarningDialog::finished, this, &Application::quit);
@@ -453,7 +453,7 @@ Application::Application( int &argc, char **argv )
 			dlg = WarningDialog::create()
 				->withTitle(tr("Your ID-software has expired"))
 				->withRichText(tr("To download the latest software version, go to the "
-					"<a href=\"https://www.id.ee/en/article/install-id-software/\">id.ee</a> website. "
+					"<a href=\"https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application\">id.ee</a> website. "
 					"macOS users can download the latest ID-software version from the "
 					"<a href=\"https://itunes.apple.com/ee/developer/ria/id556524921?mt=12\">Mac App Store</a>."));
 		}
@@ -463,7 +463,7 @@ Application::Application( int &argc, char **argv )
 				auto *dlg = WarningDialog::create(activeWindow())
 					->withTitle(tr("An ID-software update has been found"))
 					->withRichText(tr("To download the update, go to the "
-						"<a href=\"https://www.id.ee/en/article/install-id-software/\">id.ee</a> website. "
+						"<a href=\"https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application\">id.ee</a> website. "
 						"macOS users can download the update from the "
 						"<a href=\"https://itunes.apple.com/ee/developer/ria/id556524921?mt=12\">Mac App Store</a>."));
 				new Overlay(dlg, activeWindow());
@@ -566,7 +566,7 @@ Application::Application( int &argc, char **argv )
 			connect(dlg, &WarningDialog::finished, this, [](int result) {
 				switch(result)
 				{
-				case QMessageBox::Open: QDesktopServices::openUrl(tr("https://www.id.ee/en/article/install-id-software/")); break;
+				case QMessageBox::Open: QDesktopServices::openUrl(tr("https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application")); break;
 				case QMessageBox::Ignore: break;
 				default: Settings::PLUGINS = QStringLiteral("ignore");
 				}
@@ -888,7 +888,7 @@ bool Application::notify(QObject *object, QEvent *event)
 
 void Application::openHelp()
 {
-	QDesktopServices::openUrl(QUrl(tr("https://www.id.ee/en/id-help/")));
+	QDesktopServices::openUrl(QUrl(tr("https://www.id.ee/en/help-and-instructions/installing-and-using-software/user-guides-computer-id-software")));
 }
 
 void Application::parseArgs(QStringList args)

@@ -1758,7 +1758,7 @@ border-bottom: 1px solid #E7EAEF;
          </property>
          <property name="text">
           <string>&lt;p&gt;Estonian ID-software is released by Information Systems's Authority&lt;br /&gt;
-In case of questions please contact our support via &lt;a href=&quot;https://www.id.ee/en/id-help/&quot;&gt;id.ee&lt;/a&gt;.&lt;/p&gt;
+In case of questions please contact our support via &lt;a href=&quot;https://www.id.ee/en/help-and-instructions/installing-and-using-software/user-guides-computer-id-software&quot;&gt;id.ee&lt;/a&gt;.&lt;/p&gt;
 Additional licenses and components</string>
          </property>
          <property name="alignment">

@@ -106,48 +106,48 @@ void WarningItem::lookupWarning()
 	case ActivatePin2Warning:
 		ui->warningText->setText(tr("Signing with an ID-card isn't possible yet. PIN%1 code must be changed in order to sign.").arg(2));
 		ui->warningAction->setText(tr("Additional information"));
-		url = tr("https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/");
+		url = tr("https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes#muutmine");
 		_page = MyEid;
 		break;
 	// SignDetails
 	case InvalidSignatureError:
 		setObjectName("WarningItemError");
 		ui->warningText->setText(tr("%n signatures are not valid!", nullptr, warnText.counter));
-		url = tr("https://www.id.ee/en/article/digital-signing-and-electronic-signatures/");
+		url = tr("https://www.id.ee/en/help-and-instructions/signing-id-software/user-guides#different-levels-of-");
 		_page = SignDetails;
 		break;
 	case InvalidTimestampError:
 		setObjectName("WarningItemError");
 		ui->warningText->setText(tr("%n timestamps are not valid!", nullptr, warnText.counter));
-		url = tr("https://www.id.ee/en/article/digital-signing-and-electronic-signatures/");
+		url = tr("https://www.id.ee/en/help-and-instructions/signing-id-software/user-guides#different-levels-of-");
 		_page = SignDetails;
 		break;
 	case UnknownSignatureWarning:
 		ui->warningText->setText(tr("%n signatures are unknown!", nullptr, warnText.counter));
-		url = tr("https://www.id.ee/en/article/digital-signing-and-electronic-signatures/");
+		url = tr("https://www.id.ee/en/help-and-instructions/signing-id-software/user-guides#different-levels-of-");
 		_page = SignDetails;
 		break;
 	case UnknownTimestampWarning:
 		ui->warningText->setText(tr("%n timestamps are unknown!", nullptr, warnText.counter));
-		url = tr("https://www.id.ee/en/article/digital-signing-and-electronic-signatures/");
+		url = tr("https://www.id.ee/en/help-and-instructions/signing-id-software/user-guides#different-levels-of-");
 		_page = SignDetails;
 		break;
 	case UnsupportedAsicSWarning:
 		ui->warningText->setText(tr("This ASiC-S container contains XAdES signature. "
 			"You are not allowed to add or remove signatures to this container."));
-		url = tr("https://www.id.ee/en/article/digidoc-container-format-life-cycle-2/");
+		url = tr("https://www.id.ee/en/developer-and-administrator/developers/digidoc-libraries#toetatud-failiformaadid");
 		_page = SignDetails;
 		break;
 	case UnsupportedAsicCadesWarning:
 		ui->warningText->setText(tr("This container contains CAdES signature. "
 			"You are not allowed to add or remove signatures to this container."));
-		url = tr("https://www.id.ee/en/article/digidoc-container-format-life-cycle-2/");
+		url = tr("https://www.id.ee/en/developer-and-administrator/developers/digidoc-libraries#toetatud-failiformaadid");
 		_page = SignDetails;
 		break;
 	case UnsupportedDDocWarning:
 		ui->warningText->setText(tr("The current file is a DigiDoc container that is not supported officially any longer. "
 			"You are not allowed to add or remove signatures to this container."));
-		url = tr("https://www.id.ee/en/article/digidoc-container-format-life-cycle-2/");
+		url = tr("https://www.id.ee/en/developer-and-administrator/developers/digidoc-libraries#toetatud-failiformaadid");
 		_page = SignDetails;
 		break;
 	case EmptyFileWarning:
@@ -160,7 +160,7 @@ void WarningItem::lookupWarning()
 	case UnsupportedCDocWarning:
 		ui->warningText->setText(tr("The encrypted container contains a cryptographic algorithm or recipient type that is not supported in this DigiDoc4 application version. "
 			"Please make sure that you are using the latest DigiDoc4 application version."));
-		url = tr("https://www.id.ee/en/article/install-id-software/");
+		url = tr("https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application");
 		_page = CryptoDetails;
 		break;
 	case NoWarning:

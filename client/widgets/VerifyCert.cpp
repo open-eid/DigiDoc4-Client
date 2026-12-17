@@ -40,7 +40,7 @@ VerifyCert::VerifyCert(QWidget *parent)
 	});
 	connect(ui->checkCert, &QToolButton::clicked, this, [this] {
 		auto *dlg = WarningDialog::create(this);
-		QString readMore = tr("Read more <a href=\"https://www.id.ee/en/article/validity-of-id-card-certificates/\">here</a>.");
+		QString readMore = tr("Read more <a href=\"https://www.id.ee/en/means-eid/id-card/certificate-information\">here</a>.");
 		switch(c.validateOnline())
 		{
 		case SslCertificate::Good:
@@ -157,7 +157,7 @@ void VerifyCert::update()
 			ui->info->setLabel({});
 			ui->info->setText(tr("The PUK code cannot be changed on the ID-card in the reader.<br />"
 				"If you have forgotten the PUK code of your ID-card then you can view it from the Police and Border Guard Board portal.<br />"
-				 "<a href=\"https://www.id.ee/en/article/pin-and-puk-codes-security-recommendations/\">Additional information</a>."));
+				 "<a href=\"https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes#turvalisus\">Additional information</a>."));
 		}
 	} else {
 		if(pinType == QSmartCardData::Pin2Type)

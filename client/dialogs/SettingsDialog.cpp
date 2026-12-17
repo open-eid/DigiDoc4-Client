@@ -153,7 +153,7 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
 		}
 	});
 	connect(ui->helpTimeStamp, &QToolButton::clicked, this, []{
-		QDesktopServices::openUrl(tr("https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/"));
+		QDesktopServices::openUrl(tr("https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits"));
 	});
 	connect(ui->btInstallTSACert, &QPushButton::clicked, this, [this] {
 		QSslCertificate cert = selectCert(tr("Select Time-Stamping server certificate"),
@@ -192,7 +192,7 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
 		Settings::SID_UUID = text;
 	});
 	connect(ui->helpMID, &QToolButton::clicked, this, []{
-		QDesktopServices::openUrl(tr("https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/"));
+		QDesktopServices::openUrl(tr("https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits"));
 	});
 
 	// pageValidation
@@ -219,7 +219,7 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
 		}
 	});
 	connect(ui->helpSiVa, &QToolButton::clicked, this, []{
-		QDesktopServices::openUrl(tr("https://www.id.ee/en/article/configuring-the-siva-validation-service-in-the-digidoc4-client/"));
+		QDesktopServices::openUrl(tr("https://www.id.ee/en/developer-and-administrator/administrators/configuring-digidoc4-application#SiVa"));
 	});
 	connect(ui->btInstallSiVaCert, &QPushButton::clicked, this, [this] {
 		QSslCertificate cert = selectCert(tr("Select SiVa server certificate"),
@@ -360,12 +360,12 @@ SettingsDialog::SettingsDialog(int page, QWidget *parent)
 #ifdef Q_OS_MACOS
 		WarningDialog::create(this)
 			->withTitle(tr("Restart DigiDoc4 Client to activate logging"))
-			->withRichText(tr("Read more <a href=\"https://www.id.ee/en/article/log-file-generation-in-digidoc4-client/\">here</a>."))
+			->withRichText(tr("Read more <a href=\"https://www.id.ee/en/help-and-instructions/installing-and-using-software/user-guides-computer-id-software#generating-diagnosti\">here</a>."))
 			->open();
 #else
 		auto *dlg = WarningDialog::create(this)
 			->withTitle(tr("Restart DigiDoc4 Client to activate logging"))
-			->withRichText(tr("Read more <a href=\"https://www.id.ee/en/article/log-file-generation-in-digidoc4-client/\">here</a>. Restart now?"))
+			->withRichText(tr("Read more <a href=\"https://www.id.ee/en/help-and-instructions/installing-and-using-software/user-guides-computer-id-software#generating-diagnosti\">here</a>. Restart now?"))
 			->setCancelText(WarningDialog::NO)
 			->addButton(WarningDialog::YES, QMessageBox::Yes);
 		connect(dlg, &WarningDialog::finished, qApp, [](int result) {

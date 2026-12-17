@@ -77,7 +77,7 @@ struct ServiceConfirmation final: public ContainerOpenCB
 					"This type of signed document will be transmitted to the "
 					"Digital Signature Validation Service SiVa to verify the validity of the digital signature. "
 					"Read more information about transmitted data to Digital Signature Validation service from "
-					"<a href=\"https://www.id.ee/en/article/data-protection-conditions-for-the-id-software-of-the-national-information-system-authority/\">here</a>.<br />"
+					"<a href=\"https://www.id.ee/en/id-software/general-information/data-protection-terms-id-software\">here</a>.<br />"
 					"Do you want to continue?"))
 				->setCancelText(WarningDialog::Cancel)
 				->addButton(WarningDialog::YES, QMessageBox::Yes)
@@ -749,7 +749,7 @@ void DigiDoc::setLastError(const QString &title, const Exception &e)
 	case Exception::CertificateUnknown:
 		dlg->withText(tr("Certificate status unknown")); break;
 	case Exception::OCSPTimeSlot:
-		dlg->withRichText(tr("Please check your computer time. <a href='https://www.id.ee/en/article/digidoc4-client-error-please-check-your-computer-time-2/'>Additional information</a>")); break;
+		dlg->withRichText(tr("Please check your computer time. <a href='https://www.id.ee/en/help-and-instructions/signing-id-software/troubleshooting#digidoc4-client-erro'>Additional information</a>")); break;
 	case Exception::OCSPRequestUnauthorized:
 		dlg->withText(tr("You have not granted IP-based access. "
 			"Check your validity confirmation service access settings.")); break;
@@ -757,7 +757,7 @@ void DigiDoc::setLastError(const QString &title, const Exception &e)
 		dlg->withText(tr("Check your Time-Stamping service access settings.")); break;
 	case Exception::TSTooManyRequests:
 		dlg->withRichText(tr("The limit for digital signatures per month has been reached for this IP address. "
-			"<a href=\"https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/\">Additional information</a>")); break;
+			"<a href=\"https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits\">Additional information</a>")); break;
 	case Exception::PINCanceled:
 		dlg->deleteLater();
 		return;

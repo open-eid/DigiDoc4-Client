@@ -28,8 +28,8 @@
         <translation>Isikul või asutusel puudub kehtiv sertifikaat</translation>
     </message>
     <message>
-        <source>It is necessary to have a valid certificate for encryption.&lt;br /&gt;&lt;a href=&apos;https://www.id.ee/en/article/encryption-and-decryption-of-documents/&apos;&gt;Read more about it&lt;/a&gt;.</source>
-        <translation>Krüpteerimiseks on vaja kehtivat sertifikaati.&lt;br /&gt;&lt;a href=&apos;https://www.id.ee/artikkel/dokumentide-krupteerimine-ja-dekrupteerimine/&apos;&gt;Loe täpsemalt siit&lt;/a&gt;.</translation>
+        <source>It is necessary to have a valid certificate for encryption.&lt;br /&gt;&lt;a href=&apos;https://www.id.ee/en/help-and-instructions/encryption-id-software/user-guides#krüpteerimine-digidoc4&apos;&gt;Read more about it&lt;/a&gt;.</source>
+        <translation>Krüpteerimiseks on vaja kehtivat sertifikaati.&lt;br /&gt;&lt;a href=&apos;https://www.id.ee/abi-ja-juhendid/krupteerimine-id-tarkvaraga/kasutusjuhendid#krüpteerimine-digidoc4&apos;&gt;Loe täpsemalt siit&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>Certificates (*.cer *.crt *.pem)</source>
@@ -170,8 +170,8 @@
         <translation>Sertifikaatide usaldusnimekirja uuendamine ebaõnnestus</translation>
     </message>
     <message>
-        <source>Trust Service status List is used for digital signature validation. Please check your internet connection and make sure you have the latest ID-software version installed. An expired Trust Service List (TSL) will be used for signature validation. &lt;a href=&quot;https://www.id.ee/en/article/digidoc4-message-updating-the-list-of-trusted-certificates-was-unsuccessful/&quot;&gt;Additional information&lt;/a&gt;</source>
-        <translation>Sertifikaatide usaldusnimekirja kasutatatkse digiallkirjade kehtivuse kontrollimiseks. Palun kontrolli oma arvuti internetiühendust ja seda, kas arvutis on kõige uuem ID-tarkvara versioon. Allkirjade verifitseerimiseks kasutatakse aegunud nimekirja. &lt;a href=&quot;https://www.id.ee/artikkel/digidoc4-teade-sertifikaatide-usaldusnimekirja-uuendamine-ebaonnestus/&quot;&gt;Lisainfo&lt;/a&gt;</translation>
+        <source>Trust Service status List is used for digital signature validation. Please check your internet connection and make sure you have the latest ID-software version installed. An expired Trust Service List (TSL) will be used for signature validation. &lt;a href=&quot;https://www.id.ee/en/help-and-instructions/installing-and-using-software/troubleshooting#digidoc4-message-up&quot;&gt;Additional information&lt;/a&gt;</source>
+        <translation>Sertifikaatide usaldusnimekirja kasutatatkse digiallkirjade kehtivuse kontrollimiseks. Palun kontrolli oma arvuti internetiühendust ja seda, kas arvutis on kõige uuem ID-tarkvara versioon. Allkirjade verifitseerimiseks kasutatakse aegunud nimekirja. &lt;a href=&quot;https://www.id.ee/abi-ja-juhendid/tarkvara-paigaldamine-ja-kasutamine/veaolukordade-lahendamine#digidoc4-rakenduse-t&quot;&gt;Lisainfo&lt;/a&gt;</translation>
     </message>
     <message>
         <source>Ignore forever</source>
@@ -190,24 +190,24 @@
         <translation>Sinu arvutis olev ID-tarkvara ei ole toetatud</translation>
     </message>
     <message>
-        <source>DigiDoc4 Client cannot be used until you update ID-software. Install new ID-software from &lt;a href=&quot;https://www.id.ee/en/article/install-id-software/&quot;&gt;www.id.ee&lt;/a&gt;. macOS users can download the latest ID-software version from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</source>
-        <translation>DigiDoc4 kliendi kasutamiseks pead ID-tarkvara uuendama. Paigalda uus ID-tarkvara veebilehelt &lt;a href=&quot;https://www.id.ee/artikkel/paigalda-id-tarkvara/&quot;&gt;www.id.ee&lt;/a&gt;, macOS kasutajad saavad uusima tarkvara &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;&apos;ist.</translation>
+        <source>DigiDoc4 Client cannot be used until you update ID-software. Install new ID-software from &lt;a href=&quot;https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application&quot;&gt;www.id.ee&lt;/a&gt;. macOS users can download the latest ID-software version from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</source>
+        <translation>DigiDoc4 kliendi kasutamiseks pead ID-tarkvara uuendama. Paigalda uus ID-tarkvara veebilehelt &lt;a href=&quot;https://www.id.ee/id-tarkvara/id-tarkvara-arvutile/digidoc4-rakenduse-paigaldamine&quot;&gt;www.id.ee&lt;/a&gt;, macOS kasutajad saavad uusima tarkvara &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;&apos;ist.</translation>
     </message>
     <message>
         <source>Your ID-software has expired</source>
         <translation>Sinu kasutatav ID-tarkvara on aegunud</translation>
     </message>
     <message>
-        <source>To download the latest software version, go to the &lt;a href=&quot;https://www.id.ee/en/article/install-id-software/&quot;&gt;id.ee&lt;/a&gt; website. macOS users can download the latest ID-software version from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</source>
-        <translation>Tarkvara viimase versiooni saad alla laadida veebilehelt &lt;a href=&quot;https://www.id.ee/artikkel/paigalda-id-tarkvara/&quot;&gt;id.ee&lt;/a&gt;, macOS kasutajad saavad uusima tarkvara &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;&apos;ist.</translation>
+        <source>To download the latest software version, go to the &lt;a href=&quot;https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application&quot;&gt;id.ee&lt;/a&gt; website. macOS users can download the latest ID-software version from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</source>
+        <translation>Tarkvara viimase versiooni saad alla laadida veebilehelt &lt;a href=&quot;https://www.id.ee/id-tarkvara/id-tarkvara-arvutile/digidoc4-rakenduse-paigaldamine&quot;&gt;id.ee&lt;/a&gt;, macOS kasutajad saavad uusima tarkvara &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;&apos;ist.</translation>
     </message>
     <message>
         <source>An ID-software update has been found</source>
         <translation>Saadaval on ID-tarkvara uuendus</translation>
     </message>
     <message>
-        <source>To download the update, go to the &lt;a href=&quot;https://www.id.ee/en/article/install-id-software/&quot;&gt;id.ee&lt;/a&gt; website. macOS users can download the update from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</source>
-        <translation>Uuenduse saad paigaldada veebilehelt &lt;a href=&quot;https://www.id.ee/artikkel/paigalda-id-tarkvara/&quot;&gt;id.ee&lt;/a&gt;, macOS kasutajad saavad uuenduse alla laadida &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;&apos;ist.</translation>
+        <source>To download the update, go to the &lt;a href=&quot;https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application&quot;&gt;id.ee&lt;/a&gt; website. macOS users can download the update from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</source>
+        <translation>Uuenduse saad paigaldada veebilehelt &lt;a href=&quot;https://www.id.ee/id-tarkvara/id-tarkvara-arvutile/digidoc4-rakenduse-paigaldamine&quot;&gt;id.ee&lt;/a&gt;, macOS kasutajad saavad uuenduse alla laadida &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;&apos;ist.</translation>
     </message>
     <message>
         <source>Close Window</source>
@@ -226,12 +226,12 @@
         <translation>Paigaldama</translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/article/install-id-software/</source>
-        <translation>https://www.id.ee/artikkel/paigalda-id-tarkvara/</translation>
+        <source>https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application</source>
+        <translation>https://www.id.ee/id-tarkvara/id-tarkvara-arvutile/digidoc4-rakenduse-paigaldamine</translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/id-help/</source>
-        <translation>https://www.id.ee/id-abikeskus/</translation>
+        <source>https://www.id.ee/en/help-and-instructions/installing-and-using-software/user-guides-computer-id-software</source>
+        <translation>https://www.id.ee/abi-ja-juhendid/tarkvara-paigaldamine-ja-kasutamine/arvuti-id-tarkvara-kasutusjuhendid</translation>
     </message>
     <message>
         <source>Start downloading</source>
@@ -241,8 +241,8 @@
 <context>
     <name>CDocumentModel</name>
     <message>
-        <source>Added file(s) exceeds the maximum size limit of the container (∼120MB). &lt;a href=&apos;https://www.id.ee/en/article/encrypting-large-120-mb-files/&apos;&gt;Read more about it&lt;/a&gt;</source>
-        <translation>Lisatud fail(id) ületab turvaümbriku maksimaalset suurust (~120MB). &lt;a href=&apos;https://www.id.ee/artikkel/suuremahuliste-120-mb-failide-krupteerimine/&apos;&gt;Loe täpsemalt siit&lt;/a&gt;</translation>
+        <source>Added file(s) exceeds the maximum size limit of the container (∼120MB). &lt;a href=&apos;https://www.id.ee/en/help-and-instructions/encryption-id-software/user-guides#suurtemahuliste-failide-krüpteerimine&apos;&gt;Read more about it&lt;/a&gt;</source>
+        <translation>Lisatud fail(id) ületab turvaümbriku maksimaalset suurust (~120MB). &lt;a href=&apos;https://www.id.ee/abi-ja-juhendid/krupteerimine-id-tarkvaraga/kasutusjuhendid#suurtemahuliste-failide-krüpteerimine&apos;&gt;Loe täpsemalt siit&lt;/a&gt;</translation>
     </message>
 </context>
 <context>
@@ -941,20 +941,20 @@
         <translation>Puudub IP-põhine ligipääs. Kontrolli kehtivuskinnitusteenuse ligipääsu seadeid.</translation>
     </message>
     <message>
-        <source>The limit for digital signatures per month has been reached for this IP address. &lt;a href=&quot;https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/&quot;&gt;Additional information&lt;/a&gt;</source>
-        <translation>Sinu IP-aadressi tasuta allkirjade kuulimiit on ületatud. &lt;a href=&quot;https://www.id.ee/artikkel/asutustele-kus-allkirjastatakse-digidoc4-kliendi-kaudu-suuremates-kogustes-dokumente/&quot;&gt;Loe täpsemalt siit&lt;/a&gt;</translation>
+        <source>The limit for digital signatures per month has been reached for this IP address. &lt;a href=&quot;https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits&quot;&gt;Additional information&lt;/a&gt;</source>
+        <translation>Sinu IP-aadressi tasuta allkirjade kuulimiit on ületatud. &lt;a href=&quot;https://www.id.ee/arendaja-ja-administraator/muud-eid-lahendused/allkirjastamise-mahupiirangud&quot;&gt;Loe täpsemalt siit&lt;/a&gt;</translation>
     </message>
     <message>
-        <source>Please check your computer time. &lt;a href=&apos;https://www.id.ee/en/article/digidoc4-client-error-please-check-your-computer-time-2/&apos;&gt;Additional information&lt;/a&gt;</source>
-        <translation>Palun kontrolli oma arvuti kellaaega. &lt;a href=&apos;https://www.id.ee/artikkel/digidoc4-klient-viga-palun-kontrollige-oma-arvuti-kellaaega-2/&apos;&gt;Loe täpsemalt siit&lt;/a&gt;</translation>
+        <source>Please check your computer time. &lt;a href=&apos;https://www.id.ee/en/help-and-instructions/signing-id-software/troubleshooting#digidoc4-client-erro&apos;&gt;Additional information&lt;/a&gt;</source>
+        <translation>Palun kontrolli oma arvuti kellaaega. &lt;a href=&apos;https://www.id.ee/abi-ja-juhendid/allkirjastamine-id-tarkvaraga/veaolukordade-lahendamine#digidoc4-rakenduse-v&apos;&gt;Loe täpsemalt siit&lt;/a&gt;</translation>
     </message>
     <message>
         <source>The timestamp added to the signature must be taken before validity confirmation.</source>
         <translation>Allkirjale lisatud ajatempel peab olema varasem kehtivuskinnitusest.</translation>
     </message>
     <message>
-        <source>This type of signed document will be transmitted to the Digital Signature Validation Service SiVa to verify the validity of the digital signature. Read more information about transmitted data to Digital Signature Validation service from &lt;a href=&quot;https://www.id.ee/en/article/data-protection-conditions-for-the-id-software-of-the-national-information-system-authority/&quot;&gt;here&lt;/a&gt;.&lt;br /&gt;Do you want to continue?</source>
-        <translation>Seda tüüpi allkirjastatud dokument edastatakse digitaalallkirjade kehtivuse kontrollimiseks valideerimisteenusele SiVa. Digitaalallkirjade kehtivuse kontrollimisel edastatud andmete kohta loe lähemalt &lt;a href=&quot;https://www.id.ee/artikkel/riigi-infosusteemi-ameti-id-tarkvara-andmekaitsetingimused/&quot;&gt;siit&lt;/a&gt;.&lt;br /&gt;Kas soovid jätkata?</translation>
+        <source>This type of signed document will be transmitted to the Digital Signature Validation Service SiVa to verify the validity of the digital signature. Read more information about transmitted data to Digital Signature Validation service from &lt;a href=&quot;https://www.id.ee/en/id-software/general-information/data-protection-terms-id-software&quot;&gt;here&lt;/a&gt;.&lt;br /&gt;Do you want to continue?</source>
+        <translation>Seda tüüpi allkirjastatud dokument edastatakse digitaalallkirjade kehtivuse kontrollimiseks valideerimisteenusele SiVa. Digitaalallkirjade kehtivuse kontrollimisel edastatud andmete kohta loe lähemalt &lt;a href=&quot;https://www.id.ee/id-tarkvara/uldinfo/id-tarkvara-andmekaitse-tingimused&quot;&gt;siit&lt;/a&gt;.&lt;br /&gt;Kas soovid jätkata?</translation>
     </message>
     <message>
         <source>Opening</source>
@@ -1622,8 +1622,8 @@ LDAP serveriga ei saa ühendust.</translation>
         <translation>Smart-ID</translation>
     </message>
     <message>
-        <source>Check your %1 service access settings. &lt;a href=&quot;https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/&quot;&gt;Additional information&lt;/a&gt;</source>
-        <translation>Kontrolli %1 teenuse ligipääsu seadeid. &lt;a href=&quot;https://www.id.ee/artikkel/asutustele-kus-allkirjastatakse-digidoc4-kliendi-kaudu-suuremates-kogustes-dokumente/&quot;&gt;Loe täpsemalt siit&lt;/a&gt;</translation>
+        <source>Check your %1 service access settings. &lt;a href=&quot;https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits&quot;&gt;Additional information&lt;/a&gt;</source>
+        <translation>Kontrolli %1 teenuse ligipääsu seadeid. &lt;a href=&quot;https://www.id.ee/arendaja-ja-administraator/muud-eid-lahendused/allkirjastamise-mahupiirangud&quot;&gt;Loe täpsemalt siit&lt;/a&gt;</translation>
     </message>
     <message>
         <source>You need to update your Smart-ID application to sign documents in DigiDoc4 Client.</source>
@@ -1650,8 +1650,8 @@ LDAP serveriga ei saa ühendust.</translation>
         <translation>Ava oma nutiseadmes Smart-ID rakendus ja kinnita seade allkirjastamiseks.</translation>
     </message>
     <message>
-        <source>The limit for %1 digital signatures per month has been reached. &lt;a href=&quot;https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/&quot;&gt;Additional information&lt;/a&gt;</source>
-        <translation>Sinu %1 tasuta allkirjade kuulimiit on ületatud. &lt;a href=&quot;https://www.id.ee/artikkel/asutustele-kus-allkirjastatakse-digidoc4-kliendi-kaudu-suuremates-kogustes-dokumente/&quot;&gt;Loe täpsemalt siit&lt;/a&gt;</translation>
+        <source>The limit for %1 digital signatures per month has been reached. &lt;a href=&quot;https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits&quot;&gt;Additional information&lt;/a&gt;</source>
+        <translation>Sinu %1 tasuta allkirjade kuulimiit on ületatud. &lt;a href=&quot;https://www.id.ee/arendaja-ja-administraator/muud-eid-lahendused/allkirjastamise-mahupiirangud&quot;&gt;Loe täpsemalt siit&lt;/a&gt;</translation>
     </message>
     <message>
         <source>Please include correct country code.</source>
@@ -1962,8 +1962,8 @@ LDAP serveriga ei saa ühendust.</translation>
         <translation>Kui sa oled unustanud enda ID-kaardi PUK-koodi, külasta &lt;a href=&quot;https://www.politsei.ee&quot;&gt;Politsei- ja Piirivalve esindust&lt;/a&gt;, kus väljastatakse uus koodiümbrik.</translation>
     </message>
     <message>
-        <source>If you have forgotten the PUK code of your ID-card then you can view it from the Police and Border Guard Board portal. &lt;a href=&quot;https://www.id.ee/en/article/my-pin-is-blocked-locked/&quot;&gt;Additional information&lt;/a&gt;</source>
-        <translation>Kui oled unustanud enda ID-kaardi PUK-koodi, siis saad sa seda vaadata Politsei- ja Piirivalveameti iseteenindusest. &lt;a href=&quot;https://www.id.ee/artikkel/pin-kood-on-blokeeritud-ehk-lukku-lainud/&quot;&gt;Lisainfo&lt;/a&gt;</translation>
+        <source>If you have forgotten the PUK code of your ID-card then you can view it from the Police and Border Guard Board portal. &lt;a href=&quot;https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes#blokeeritud&quot;&gt;Additional information&lt;/a&gt;</source>
+        <translation>Kui oled unustanud enda ID-kaardi PUK-koodi, siis saad sa seda vaadata Politsei- ja Piirivalveameti iseteenindusest. &lt;a href=&quot;https://www.id.ee/eid-vahendid/id-kaart/id-kaardi-pin-ja-puk-koodid#blokeeritud&quot;&gt;Lisainfo&lt;/a&gt;</translation>
     </message>
     <message>
         <source>PUK code is written in the envelope, that is given with the ID-card.</source>
@@ -2309,8 +2309,8 @@ LDAP serveriga ei saa ühendust.</translation>
         <translation>Ligipääs ajatempliteenusele</translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/</source>
-        <translation>https://www.id.ee/artikkel/asutustele-kus-allkirjastatakse-digidoc4-kliendi-kaudu-suuremates-kogustes-dokumente/</translation>
+        <source>https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits</source>
+        <translation>https://www.id.ee/arendaja-ja-administraator/muud-eid-lahendused/allkirjastamise-mahupiirangud</translation>
     </message>
     <message>
         <source>No proxy</source>
@@ -2357,12 +2357,12 @@ LDAP serveriga ei saa ühendust.</translation>
         <translation>Logimise aktiveerimiseks taaskäivita DigiDoc4 klient</translation>
     </message>
     <message>
-        <source>Read more &lt;a href=&quot;https://www.id.ee/en/article/log-file-generation-in-digidoc4-client/&quot;&gt;here&lt;/a&gt;.</source>
-        <translation>Loe täpsemalt &lt;a href=&quot;https://www.id.ee/artikkel/logifaili-genereerimine-digidoc4-kliendis/&quot;&gt;siit&lt;/a&gt;.</translation>
+        <source>Read more &lt;a href=&quot;https://www.id.ee/en/help-and-instructions/installing-and-using-software/user-guides-computer-id-software#generating-diagnosti&quot;&gt;here&lt;/a&gt;.</source>
+        <translation>Loe täpsemalt &lt;a href=&quot;https://www.id.ee/abi-ja-juhendid/tarkvara-paigaldamine-ja-kasutamine/arvuti-id-tarkvara-kasutusjuhendid#diagnostika-faili-ni&quot;&gt;siit&lt;/a&gt;.</translation>
     </message>
     <message>
-        <source>Read more &lt;a href=&quot;https://www.id.ee/en/article/log-file-generation-in-digidoc4-client/&quot;&gt;here&lt;/a&gt;. Restart now?</source>
-        <translation>Loe täpsemalt &lt;a href=&quot;https://www.id.ee/artikkel/logifaili-genereerimine-digidoc4-kliendis/&quot;&gt;siit&lt;/a&gt;. Taaskäivita rakendus?</translation>
+        <source>Read more &lt;a href=&quot;https://www.id.ee/en/help-and-instructions/installing-and-using-software/user-guides-computer-id-software#generating-diagnosti&quot;&gt;here&lt;/a&gt;. Restart now?</source>
+        <translation>Loe täpsemalt &lt;a href=&quot;https://www.id.ee/abi-ja-juhendid/tarkvara-paigaldamine-ja-kasutamine/arvuti-id-tarkvara-kasutusjuhendid#diagnostika-faili-ni&quot;&gt;siit&lt;/a&gt;. Taaskäivita rakendus?</translation>
     </message>
     <message>
         <source>Please try again.</source>
@@ -2378,10 +2378,10 @@ LDAP serveriga ei saa ühendust.</translation>
     </message>
     <message>
         <source>&lt;p&gt;Estonian ID-software is released by Information Systems&apos;s Authority&lt;br /&gt;
-In case of questions please contact our support via &lt;a href=&quot;https://www.id.ee/en/id-help/&quot;&gt;id.ee&lt;/a&gt;.&lt;/p&gt;
+In case of questions please contact our support via &lt;a href=&quot;https://www.id.ee/en/help-and-instructions/installing-and-using-software/user-guides-computer-id-software&quot;&gt;id.ee&lt;/a&gt;.&lt;/p&gt;
 Additional licenses and components</source>
         <translation>&lt;p&gt;ID-tarkvara arendaja Riigi Infosüsteemi Amet&lt;br /&gt;
-Küsimuste korral võta ühendust &lt;a href=&quot;https://www.id.ee/id-abikeskus/&quot;&gt;ID-abikeskusega/a&gt;.&lt;/p&gt;
+Küsimuste korral võta ühendust &lt;a href=&quot;https://www.id.ee/abi-ja-juhendid/tarkvara-paigaldamine-ja-kasutamine/arvuti-id-tarkvara-kasutusjuhendid&quot;&gt;ID-abikeskusega&lt;/a&gt;.&lt;/p&gt;
 Täiendavad litsentsid ja komponendid</translation>
     </message>
     <message>
@@ -2494,8 +2494,8 @@ Täiendavad litsentsid ja komponendid</translation>
         <translation>Ligipääs valideerimisteenusele SiVa</translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/article/configuring-the-siva-validation-service-in-the-digidoc4-client/</source>
-        <translation>https://www.id.ee/artikkel/digidoc4-kliendis-valideerimisteenuse-siva-seadistamine/</translation>
+        <source>https://www.id.ee/en/developer-and-administrator/administrators/configuring-digidoc4-application#SiVa</source>
+        <translation>https://www.id.ee/arendaja-ja-administraator/administraatorile/digidoc4-rakenduse-seadistamine#SiVa</translation>
     </message>
     <message>
         <source>Digital Signature Validation Service SiVa SSL certificate</source>
@@ -2633,8 +2633,8 @@ Täiendavad litsentsid ja komponendid</translation>
         <translation>See e-allkiri ei ole käsitsi kirjutatud allkirjadega samaväärne ja seetõttu saab seda kasutada ainult tehingute puhul, kus kvalifitseeritud e-allkiri pole kohustuslik.</translation>
     </message>
     <message>
-        <source>The signature is valid, but the container has a specific feature. Usually, this feature has arisen accidentally when containers were created. However, as it is not possible to edit a container without invalidating the signature, &lt;a href=&apos;https://www.id.ee/en/article/digital-signing-and-electronic-signatures/&apos;&gt;a warning&lt;/a&gt; is displayed.</source>
-        <translation>Allkiri on kehtiv, aga ümbrikul on mingi eripära. Tavaliselt on selline eripära tekkinud ümbriku loomisel. Kuna ümbrikku ei ole võimalik muuta ilma, et allkiri kehtetuks muutuks, näidatakse selliste ümbrike puhul &lt;a href=&apos;https://www.id.ee/artikkel/digitaalne-allkirjastamine-ja-elektroonilised-allkirjad/&apos;&gt;hoiatust&lt;/a&gt;.</translation>
+        <source>The signature is valid, but the container has a specific feature. Usually, this feature has arisen accidentally when containers were created. However, as it is not possible to edit a container without invalidating the signature, &lt;a href=&apos;https://www.id.ee/en/help-and-instructions/signing-id-software/user-guides#different-levels-of-&apos;&gt;a warning&lt;/a&gt; is displayed.</source>
+        <translation>Allkiri on kehtiv, aga ümbrikul on mingi eripära. Tavaliselt on selline eripära tekkinud ümbriku loomisel. Kuna ümbrikku ei ole võimalik muuta ilma, et allkiri kehtetuks muutuks, näidatakse selliste ümbrike puhul &lt;a href=&apos;https://www.id.ee/eid-okosusteem/allkirjastamine/digiallkirjastamisest#digitaalne-allkirjstamine-ja-allkirjad&apos;&gt;hoiatust&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>Unknown error</source>
@@ -2645,8 +2645,8 @@ Täiendavad litsentsid ja komponendid</translation>
         <translation>See allkiri või allkirjastatud fail on vigane. Allkiri ei ole kehtiv.</translation>
     </message>
     <message>
-        <source>Signature status is displayed &quot;unknown&quot; if you don&apos;t have all validity confirmation service certificates and/or certificate authority certificates installed into your computer (&lt;a href=&apos;https://www.id.ee/en/article/digidoc4-client-error-ocsp-responder-is-not-trusted-no-certificate-for-this-responder-in-local-certstore/&apos;&gt;additional information&lt;/a&gt;).</source>
-        <translation>Allkirja staatust kuvatakse &quot;teadmata&quot;, kui Sinu arvutisse pole lisatud kõiki kehtivuskinnituse teenuse sertifikaate ja/või nende kontrolliks vajalikke sertifikaate (&lt;a href=&apos;https://www.id.ee/artikkel/digidoc4-klient-viga-ocsp-responder-is-not-trusted-no-certificate-for-this-responder-in-local-certstore/&apos;&gt;lisainformatsioon&lt;/a&gt;).</translation>
+        <source>Signature status is displayed &quot;unknown&quot; if you don&apos;t have all validity confirmation service certificates and/or certificate authority certificates installed into your computer (&lt;a href=&apos;https://www.id.ee/en/help-and-instructions/installing-and-using-software/troubleshooting#digidoc4&apos;&gt;additional information&lt;/a&gt;).</source>
+        <translation>Allkirja staatust kuvatakse &quot;teadmata&quot;, kui Sinu arvutisse pole lisatud kõiki kehtivuskinnituse teenuse sertifikaate ja/või nende kontrolliks vajalikke sertifikaate (&lt;a href=&apos;https://www.id.ee/abi-ja-juhendid/tarkvara-paigaldamine-ja-kasutamine/veaolukordade-lahendamine#digidoc4&apos;&gt;lisainformatsioon&lt;/a&gt;).</translation>
     </message>
     <message>
         <source>Signer&apos;s Certificate issuer</source>
@@ -2963,8 +2963,8 @@ Täiendavad litsentsid ja komponendid</translation>
         <translation>Muuda PIN%1</translation>
     </message>
     <message>
-        <source>The PUK code cannot be changed on the ID-card in the reader.&lt;br /&gt;If you have forgotten the PUK code of your ID-card then you can view it from the Police and Border Guard Board portal.&lt;br /&gt;&lt;a href=&quot;https://www.id.ee/en/article/pin-and-puk-codes-security-recommendations/&quot;&gt;Additional information&lt;/a&gt;.</source>
-        <translation>Lugejas oleval ID-kaardil ei ole võimalik PUK-koodi muuta.&lt;br /&gt;Kui oled unustanud enda ID-kaardi PUK-koodi, siis saad sa seda vaadata Politsei- ja Piirivalveameti iseteenindusest.&lt;br /&gt;&lt;a href=&quot;https://www.id.ee/artikkel/pin-ja-puk-koodid-soovitused-turvalisuse-tagamiseks/&quot;&gt;Lisainfo&lt;/a&gt;.</translation>
+        <source>The PUK code cannot be changed on the ID-card in the reader.&lt;br /&gt;If you have forgotten the PUK code of your ID-card then you can view it from the Police and Border Guard Board portal.&lt;br /&gt;&lt;a href=&quot;https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes#turvalisus&quot;&gt;Additional information&lt;/a&gt;.</source>
+        <translation>Lugejas oleval ID-kaardil ei ole võimalik PUK-koodi muuta.&lt;br /&gt;Kui oled unustanud enda ID-kaardi PUK-koodi, siis saad sa seda vaadata Politsei- ja Piirivalveameti iseteenindusest.&lt;br /&gt;&lt;a href=&quot;https://www.id.ee/eid-vahendid/id-kaart/id-kaardi-pin-ja-puk-koodid#turvalisus&quot;&gt;Lisainfo&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>PUK code is blocked because the PUK code has been entered 3 times incorrectly.&lt;br/&gt;You can not unblock the PUK code yourself.&lt;br/&gt;As long as the PUK code is blocked, all eID options can be used, except PUK-code.&lt;br/&gt;</source>
@@ -3091,8 +3091,8 @@ Täiendavad litsentsid ja komponendid</translation>
         <translation>Kontrolli sertifikaadi staatust</translation>
     </message>
     <message>
-        <source>Read more &lt;a href=&quot;https://www.id.ee/en/article/validity-of-id-card-certificates/&quot;&gt;here&lt;/a&gt;.</source>
-        <translation>Loe rohkem &lt;a href=&quot;https://www.id.ee/artikkel/id-kaardi-sertifikaatide-kehtivus/&quot;&gt;siit&lt;/a&gt;.</translation>
+        <source>Read more &lt;a href=&quot;https://www.id.ee/en/means-eid/id-card/certificate-information&quot;&gt;here&lt;/a&gt;.</source>
+        <translation>Loe rohkem &lt;a href=&quot;https://www.id.ee/eid-okosusteem/ulevaade/digitaalsed-dokumendid#sertifikaatide-kehtivus&quot;&gt;siit&lt;/a&gt;.</translation>
     </message>
 </context>
 <context>
@@ -3153,16 +3153,16 @@ Täiendavad litsentsid ja komponendid</translation>
         </translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/article/digital-signing-and-electronic-signatures/</source>
-        <translation>https://www.id.ee/artikkel/digitaalne-allkirjastamine-ja-elektroonilised-allkirjad/</translation>
+        <source>https://www.id.ee/en/help-and-instructions/signing-id-software/user-guides#different-levels-of-</source>
+        <translation>https://www.id.ee/eid-okosusteem/allkirjastamine/digiallkirjastamisest#digitaalne-allkirjstamine-ja-allkirjad</translation>
     </message>
     <message>
         <source>More information</source>
         <translation>Rohkem infot</translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/article/digidoc-container-format-life-cycle-2/</source>
-        <translation>https://www.id.ee/artikkel/digidoc-konteineri-formaatide-elutsukkel/</translation>
+        <source>https://www.id.ee/en/developer-and-administrator/developers/digidoc-libraries#toetatud-failiformaadid</source>
+        <translation>https://www.id.ee/eid-okosusteem/allkirjastamine/digidoc-failivormingud#DigiDoc-konteineri-formaatide-elutsükkel</translation>
     </message>
     <message>
         <source>The current file is a DigiDoc container that is not supported officially any longer. You are not allowed to add or remove signatures to this container.</source>
@@ -3193,8 +3193,8 @@ Täiendavad litsentsid ja komponendid</translation>
         <translation>Lisainfo</translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/</source>
-        <translation>https://www.id.ee/artikkel/id-kaardi-pin-ja-puk-koodide-muutmine/</translation>
+        <source>https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes#muutmine</source>
+        <translation>https://www.id.ee/eid-vahendid/id-kaart/id-kaardi-pin-ja-puk-koodid#muutmine</translation>
     </message>
     <message>
         <source>This ASiC-S container contains XAdES signature. You are not allowed to add or remove signatures to this container.</source>
@@ -3209,8 +3209,8 @@ Täiendavad litsentsid ja komponendid</translation>
         <translation>Krüpteeritud ümbrik sisaldab DigiDoc4 rakenduse käesolevas versioonis mittetoetatud krüptograafilist algoritmi või adressaadi tüüpi. Palun veendu, et kasutad uusimat DigiDoc4 rakenduse versiooni.</translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/article/install-id-software/</source>
-        <translation>https://www.id.ee/artikkel/paigalda-id-tarkvara/</translation>
+        <source>https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application</source>
+        <translation>https://www.id.ee/id-tarkvara/id-tarkvara-arvutile/digidoc4-rakenduse-paigaldamine</translation>
     </message>
 </context>
 </TS>

@@ -117,12 +117,12 @@ SmartIDProgress::SmartIDProgress(const SigningProgressUI &pui)
 			{
 			case 403:
 				return returnError(tr("Check your %1 service access settings. "
-					"<a href=\"https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/\">Additional information</a>").arg(tr("Smart-ID")), {}, true);
+					"<a href=\"https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits\">Additional information</a>").arg(tr("Smart-ID")), {}, true);
 			case 409:
 				return returnError(tr("Failed to send request. The number of unsuccesful request from this IP address has been exceeded. Please try again later."));
 			case 429:
 				return returnError(tr("The limit for %1 digital signatures per month has been reached. "
-					"<a href=\"https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/\">Additional information</a>").arg(tr("Smart-ID")), {}, true);
+					"<a href=\"https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits\">Additional information</a>").arg(tr("Smart-ID")), {}, true);
 			case 471:
 				return returnError(tr("Your Smart-ID certificate level must be qualified to sign documents in DigiDoc4 Client."));
 			case 480:

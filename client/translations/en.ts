@@ -28,8 +28,8 @@
         <translation>Person or company does not own a valid certificate</translation>
     </message>
     <message>
-        <source>It is necessary to have a valid certificate for encryption.&lt;br /&gt;&lt;a href=&apos;https://www.id.ee/en/article/encryption-and-decryption-of-documents/&apos;&gt;Read more about it&lt;/a&gt;.</source>
-        <translation>It is necessary to have a valid certificate for encryption.&lt;br /&gt;&lt;a href=&apos;https://www.id.ee/en/article/encryption-and-decryption-of-documents/&apos;&gt;Read more about it&lt;/a&gt;.</translation>
+        <source>It is necessary to have a valid certificate for encryption.&lt;br /&gt;&lt;a href=&apos;https://www.id.ee/en/help-and-instructions/encryption-id-software/user-guides#krüpteerimine-digidoc4&apos;&gt;Read more about it&lt;/a&gt;.</source>
+        <translation>It is necessary to have a valid certificate for encryption.&lt;br /&gt;&lt;a href=&apos;https://www.id.ee/en/help-and-instructions/encryption-id-software/user-guides#krüpteerimine-digidoc4&apos;&gt;Read more about it&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>Certificates (*.cer *.crt *.pem)</source>
@@ -170,8 +170,8 @@
         <translation>The renewal of Trust Service status List has failed</translation>
     </message>
     <message>
-        <source>Trust Service status List is used for digital signature validation. Please check your internet connection and make sure you have the latest ID-software version installed. An expired Trust Service List (TSL) will be used for signature validation. &lt;a href=&quot;https://www.id.ee/en/article/digidoc4-message-updating-the-list-of-trusted-certificates-was-unsuccessful/&quot;&gt;Additional information&lt;/a&gt;</source>
-        <translation>Trust Service status List is used for digital signature validation. Please check your internet connection and make sure you have the latest ID-software version installed. An expired Trust Service List (TSL) will be used for signature validation. &lt;a href=&quot;https://www.id.ee/en/article/digidoc4-message-updating-the-list-of-trusted-certificates-was-unsuccessful/&quot;&gt;Additional information&lt;/a&gt;</translation>
+        <source>Trust Service status List is used for digital signature validation. Please check your internet connection and make sure you have the latest ID-software version installed. An expired Trust Service List (TSL) will be used for signature validation. &lt;a href=&quot;https://www.id.ee/en/help-and-instructions/installing-and-using-software/troubleshooting#digidoc4-message-up&quot;&gt;Additional information&lt;/a&gt;</source>
+        <translation>Trust Service status List is used for digital signature validation. Please check your internet connection and make sure you have the latest ID-software version installed. An expired Trust Service List (TSL) will be used for signature validation. &lt;a href=&quot;https://www.id.ee/en/help-and-instructions/installing-and-using-software/troubleshooting#digidoc4-message-up&quot;&gt;Additional information&lt;/a&gt;</translation>
     </message>
     <message>
         <source>Ignore forever</source>
@@ -190,24 +190,24 @@
         <translation>This version of ID-software on your computer is unsupported</translation>
     </message>
     <message>
-        <source>DigiDoc4 Client cannot be used until you update ID-software. Install new ID-software from &lt;a href=&quot;https://www.id.ee/en/article/install-id-software/&quot;&gt;www.id.ee&lt;/a&gt;. macOS users can download the latest ID-software version from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</source>
-        <translation>DigiDoc4 Client cannot be used until you update ID-software. Install new ID-software from &lt;a href=&quot;https://www.id.ee/en/article/install-id-software/&quot;&gt;www.id.ee&lt;/a&gt;. macOS users can download the latest ID-software version from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</translation>
+        <source>DigiDoc4 Client cannot be used until you update ID-software. Install new ID-software from &lt;a href=&quot;https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application&quot;&gt;www.id.ee&lt;/a&gt;. macOS users can download the latest ID-software version from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</source>
+        <translation>DigiDoc4 Client cannot be used until you update ID-software. Install new ID-software from &lt;a href=&quot;https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application&quot;&gt;www.id.ee&lt;/a&gt;. macOS users can download the latest ID-software version from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>Your ID-software has expired</source>
         <translation>Your ID-software has expired</translation>
     </message>
     <message>
-        <source>To download the latest software version, go to the &lt;a href=&quot;https://www.id.ee/en/article/install-id-software/&quot;&gt;id.ee&lt;/a&gt; website. macOS users can download the latest ID-software version from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</source>
-        <translation>To download the latest software version, go to the &lt;a href=&quot;https://www.id.ee/en/article/install-id-software/&quot;&gt;id.ee&lt;/a&gt; website. macOS users can download the latest ID-software version from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</translation>
+        <source>To download the latest software version, go to the &lt;a href=&quot;https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application&quot;&gt;id.ee&lt;/a&gt; website. macOS users can download the latest ID-software version from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</source>
+        <translation>To download the latest software version, go to the &lt;a href=&quot;https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application&quot;&gt;id.ee&lt;/a&gt; website. macOS users can download the latest ID-software version from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>An ID-software update has been found</source>
         <translation>An ID-software update has been found</translation>
     </message>
     <message>
-        <source>To download the update, go to the &lt;a href=&quot;https://www.id.ee/en/article/install-id-software/&quot;&gt;id.ee&lt;/a&gt; website. macOS users can download the update from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</source>
-        <translation>To download the update, go to the &lt;a href=&quot;https://www.id.ee/en/article/install-id-software/&quot;&gt;id.ee&lt;/a&gt; website. macOS users can download the update from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</translation>
+        <source>To download the update, go to the &lt;a href=&quot;https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application&quot;&gt;id.ee&lt;/a&gt; website. macOS users can download the update from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</source>
+        <translation>To download the update, go to the &lt;a href=&quot;https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application&quot;&gt;id.ee&lt;/a&gt; website. macOS users can download the update from the &lt;a href=&quot;https://itunes.apple.com/ee/developer/ria/id556524921?mt=12&quot;&gt;Mac App Store&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>Close Window</source>
@@ -226,12 +226,12 @@
         <translation>Install</translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/article/install-id-software/</source>
-        <translation>https://www.id.ee/en/article/install-id-software/</translation>
+        <source>https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application</source>
+        <translation>https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application</translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/id-help/</source>
-        <translation>https://www.id.ee/en/id-help/</translation>
+        <source>https://www.id.ee/en/help-and-instructions/installing-and-using-software/user-guides-computer-id-software</source>
+        <translation>https://www.id.ee/en/help-and-instructions/installing-and-using-software/user-guides-computer-id-software</translation>
     </message>
     <message>
         <source>Start downloading</source>
@@ -241,8 +241,8 @@
 <context>
     <name>CDocumentModel</name>
     <message>
-        <source>Added file(s) exceeds the maximum size limit of the container (∼120MB). &lt;a href=&apos;https://www.id.ee/en/article/encrypting-large-120-mb-files/&apos;&gt;Read more about it&lt;/a&gt;</source>
-        <translation>Added file(s) exceeds the maximum size limit of the container (∼120MB). &lt;a href=&apos;https://www.id.ee/en/article/encrypting-large-120-mb-files/&apos;&gt;Read more about it&lt;/a&gt;</translation>
+        <source>Added file(s) exceeds the maximum size limit of the container (∼120MB). &lt;a href=&apos;https://www.id.ee/en/help-and-instructions/encryption-id-software/user-guides#suurtemahuliste-failide-krüpteerimine&apos;&gt;Read more about it&lt;/a&gt;</source>
+        <translation>Added file(s) exceeds the maximum size limit of the container (∼120MB). &lt;a href=&apos;https://www.id.ee/en/help-and-instructions/encryption-id-software/user-guides#suurtemahuliste-failide-krüpteerimine&apos;&gt;Read more about it&lt;/a&gt;</translation>
     </message>
 </context>
 <context>
@@ -941,20 +941,20 @@
         <translation>You have not granted IP-based access. Check your validity confirmation service access settings.</translation>
     </message>
     <message>
-        <source>The limit for digital signatures per month has been reached for this IP address. &lt;a href=&quot;https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/&quot;&gt;Additional information&lt;/a&gt;</source>
-        <translation>The limit for digital signatures per month has been reached for this IP address. &lt;a href=&quot;https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/&quot;&gt;Additional information&lt;/a&gt;</translation>
+        <source>The limit for digital signatures per month has been reached for this IP address. &lt;a href=&quot;https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits&quot;&gt;Additional information&lt;/a&gt;</source>
+        <translation>The limit for digital signatures per month has been reached for this IP address. &lt;a href=&quot;https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits&quot;&gt;Additional information&lt;/a&gt;</translation>
     </message>
     <message>
-        <source>Please check your computer time. &lt;a href=&apos;https://www.id.ee/en/article/digidoc4-client-error-please-check-your-computer-time-2/&apos;&gt;Additional information&lt;/a&gt;</source>
-        <translation>Please check your computer time. &lt;a href=&apos;https://www.id.ee/en/article/digidoc4-client-error-please-check-your-computer-time-2/&apos;&gt;Additional information&lt;/a&gt;</translation>
+        <source>Please check your computer time. &lt;a href=&apos;https://www.id.ee/en/help-and-instructions/signing-id-software/troubleshooting#digidoc4-client-erro&apos;&gt;Additional information&lt;/a&gt;</source>
+        <translation>Please check your computer time. &lt;a href=&apos;https://www.id.ee/en/help-and-instructions/signing-id-software/troubleshooting#digidoc4-client-erro&apos;&gt;Additional information&lt;/a&gt;</translation>
     </message>
     <message>
         <source>The timestamp added to the signature must be taken before validity confirmation.</source>
         <translation>The timestamp added to the signature must be taken before validity confirmation.</translation>
     </message>
     <message>
-        <source>This type of signed document will be transmitted to the Digital Signature Validation Service SiVa to verify the validity of the digital signature. Read more information about transmitted data to Digital Signature Validation service from &lt;a href=&quot;https://www.id.ee/en/article/data-protection-conditions-for-the-id-software-of-the-national-information-system-authority/&quot;&gt;here&lt;/a&gt;.&lt;br /&gt;Do you want to continue?</source>
-        <translation>This type of signed document will be transmitted to the Digital Signature Validation Service SiVa to verify the validity of the digital signature. Read more information about transmitted data to Digital Signature Validation service from &lt;a href=&quot;https://www.id.ee/en/article/data-protection-conditions-for-the-id-software-of-the-national-information-system-authority/&quot;&gt;here&lt;/a&gt;.&lt;br /&gt;Do you want to continue?</translation>
+        <source>This type of signed document will be transmitted to the Digital Signature Validation Service SiVa to verify the validity of the digital signature. Read more information about transmitted data to Digital Signature Validation service from &lt;a href=&quot;https://www.id.ee/en/id-software/general-information/data-protection-terms-id-software&quot;&gt;here&lt;/a&gt;.&lt;br /&gt;Do you want to continue?</source>
+        <translation>This type of signed document will be transmitted to the Digital Signature Validation Service SiVa to verify the validity of the digital signature. Read more information about transmitted data to Digital Signature Validation service from &lt;a href=&quot;https://www.id.ee/en/id-software/general-information/data-protection-terms-id-software&quot;&gt;here&lt;/a&gt;.&lt;br /&gt;Do you want to continue?</translation>
     </message>
     <message>
         <source>Opening</source>
@@ -1622,8 +1622,8 @@ LDAP server is unavailable.</translation>
         <translation>Smart-ID</translation>
     </message>
     <message>
-        <source>Check your %1 service access settings. &lt;a href=&quot;https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/&quot;&gt;Additional information&lt;/a&gt;</source>
-        <translation>Check your %1 service access settings. &lt;a href=&quot;https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/&quot;&gt;Additional information&lt;/a&gt;</translation>
+        <source>Check your %1 service access settings. &lt;a href=&quot;https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits&quot;&gt;Additional information&lt;/a&gt;</source>
+        <translation>Check your %1 service access settings. &lt;a href=&quot;https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits&quot;&gt;Additional information&lt;/a&gt;</translation>
     </message>
     <message>
         <source>You need to update your Smart-ID application to sign documents in DigiDoc4 Client.</source>
@@ -1650,8 +1650,8 @@ LDAP server is unavailable.</translation>
         <translation>Open the Smart-ID application on your smart device and confirm device for signing.</translation>
     </message>
     <message>
-        <source>The limit for %1 digital signatures per month has been reached. &lt;a href=&quot;https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/&quot;&gt;Additional information&lt;/a&gt;</source>
-        <translation>The limit for %1 digital signatures per month has been reached. &lt;a href=&quot;https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/&quot;&gt;Additional information&lt;/a&gt;</translation>
+        <source>The limit for %1 digital signatures per month has been reached. &lt;a href=&quot;https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits&quot;&gt;Additional information&lt;/a&gt;</source>
+        <translation>The limit for %1 digital signatures per month has been reached. &lt;a href=&quot;https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits&quot;&gt;Additional information&lt;/a&gt;</translation>
     </message>
     <message>
         <source>Please include correct country code.</source>
@@ -1962,8 +1962,8 @@ LDAP server is unavailable.</translation>
         <translation>If you have forgotten the PUK code for your ID-card, please visit &lt;a href=&quot;https://www.politsei.ee/en/&quot;&gt;the Police and Border Guard Board service center&lt;/a&gt; to obtain new PIN codes.</translation>
     </message>
     <message>
-        <source>If you have forgotten the PUK code of your ID-card then you can view it from the Police and Border Guard Board portal. &lt;a href=&quot;https://www.id.ee/en/article/my-pin-is-blocked-locked/&quot;&gt;Additional information&lt;/a&gt;</source>
-        <translation>If you have forgotten the PUK code of your ID-card then you can view it from the Police and Border Guard Board portal. &lt;a href=&quot;https://www.id.ee/en/article/my-pin-is-blocked-locked/&quot;&gt;Additional information&lt;/a&gt;</translation>
+        <source>If you have forgotten the PUK code of your ID-card then you can view it from the Police and Border Guard Board portal. &lt;a href=&quot;https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes#blokeeritud&quot;&gt;Additional information&lt;/a&gt;</source>
+        <translation>If you have forgotten the PUK code of your ID-card then you can view it from the Police and Border Guard Board portal. &lt;a href=&quot;https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes#blokeeritud&quot;&gt;Additional information&lt;/a&gt;</translation>
     </message>
     <message>
         <source>PUK code is written in the envelope, that is given with the ID-card.</source>
@@ -2309,8 +2309,8 @@ LDAP server is unavailable.</translation>
         <translation>Access to Time-Stamping service</translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/</source>
-        <translation>https://www.id.ee/en/article/for-organisations-that-sign-large-quantities-of-documents-using-digidoc4-client/</translation>
+        <source>https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits</source>
+        <translation>https://www.id.ee/en/developer-and-administrator/other-eid-solutions/signature-volume-limits</translation>
     </message>
     <message>
         <source>No proxy</source>
@@ -2357,12 +2357,12 @@ LDAP server is unavailable.</translation>
         <translation>Restart DigiDoc4 Client to activate logging</translation>
     </message>
     <message>
-        <source>Read more &lt;a href=&quot;https://www.id.ee/en/article/log-file-generation-in-digidoc4-client/&quot;&gt;here&lt;/a&gt;.</source>
-        <translation>Read more &lt;a href=&quot;https://www.id.ee/en/article/log-file-generation-in-digidoc4-client/&quot;&gt;here&lt;/a&gt;.</translation>
+        <source>Read more &lt;a href=&quot;https://www.id.ee/en/help-and-instructions/installing-and-using-software/user-guides-computer-id-software#generating-diagnosti&quot;&gt;here&lt;/a&gt;.</source>
+        <translation>Read more &lt;a href=&quot;https://www.id.ee/en/help-and-instructions/installing-and-using-software/user-guides-computer-id-software#generating-diagnosti&quot;&gt;here&lt;/a&gt;.</translation>
     </message>
     <message>
-        <source>Read more &lt;a href=&quot;https://www.id.ee/en/article/log-file-generation-in-digidoc4-client/&quot;&gt;here&lt;/a&gt;. Restart now?</source>
-        <translation>Read more &lt;a href=&quot;https://www.id.ee/en/article/log-file-generation-in-digidoc4-client/&quot;&gt;here&lt;/a&gt;. Restart now?</translation>
+        <source>Read more &lt;a href=&quot;https://www.id.ee/en/help-and-instructions/installing-and-using-software/user-guides-computer-id-software#generating-diagnosti&quot;&gt;here&lt;/a&gt;. Restart now?</source>
+        <translation>Read more &lt;a href=&quot;https://www.id.ee/en/help-and-instructions/installing-and-using-software/user-guides-computer-id-software#generating-diagnosti&quot;&gt;here&lt;/a&gt;. Restart now?</translation>
     </message>
     <message>
         <source>Please try again.</source>
@@ -2378,10 +2378,10 @@ LDAP server is unavailable.</translation>
     </message>
     <message>
         <source>&lt;p&gt;Estonian ID-software is released by Information Systems&apos;s Authority&lt;br /&gt;
-In case of questions please contact our support via &lt;a href=&quot;https://www.id.ee/en/id-help/&quot;&gt;id.ee&lt;/a&gt;.&lt;/p&gt;
+In case of questions please contact our support via &lt;a href=&quot;https://www.id.ee/en/help-and-instructions/installing-and-using-software/user-guides-computer-id-software&quot;&gt;id.ee&lt;/a&gt;.&lt;/p&gt;
 Additional licenses and components</source>
         <translation>&lt;p&gt;Estonian ID-software is released by Information Systems&apos;s Authority&lt;br /&gt;
-In case of questions please contact our support via &lt;a href=&quot;https://www.id.ee/en/id-help/&quot;&gt;id.ee&lt;/a&gt;.&lt;/p&gt;
+In case of questions please contact our support via &lt;a href=&quot;https://www.id.ee/en/help-and-instructions/installing-and-using-software/user-guides-computer-id-software&quot;&gt;id.ee&lt;/a&gt;.&lt;/p&gt;
 Additional licenses and components</translation>
     </message>
     <message>
@@ -2494,8 +2494,8 @@ Additional licenses and components</translation>
         <translation>Access to Digital Signature Validation Service SiVa</translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/article/configuring-the-siva-validation-service-in-the-digidoc4-client/</source>
-        <translation>https://www.id.ee/en/article/configuring-the-siva-validation-service-in-the-digidoc4-client/</translation>
+        <source>https://www.id.ee/en/developer-and-administrator/administrators/configuring-digidoc4-application#SiVa</source>
+        <translation>https://www.id.ee/en/developer-and-administrator/administrators/configuring-digidoc4-application#SiVa</translation>
     </message>
     <message>
         <source>Digital Signature Validation Service SiVa SSL certificate</source>
@@ -2633,8 +2633,8 @@ Additional licenses and components</translation>
         <translation>This e-Signature is not equivalent with handwritten signature and therefore can be used only in transactions where Qualified e-Signature is not required.</translation>
     </message>
     <message>
-        <source>The signature is valid, but the container has a specific feature. Usually, this feature has arisen accidentally when containers were created. However, as it is not possible to edit a container without invalidating the signature, &lt;a href=&apos;https://www.id.ee/en/article/digital-signing-and-electronic-signatures/&apos;&gt;a warning&lt;/a&gt; is displayed.</source>
-        <translation>The signature is valid, but the container has a specific feature. Usually, this feature has arisen accidentally when containers were created. However, as it is not possible to edit a container without invalidating the signature, &lt;a href=&apos;https://www.id.ee/en/article/digital-signing-and-electronic-signatures/&apos;&gt;a warning&lt;/a&gt; is displayed.</translation>
+        <source>The signature is valid, but the container has a specific feature. Usually, this feature has arisen accidentally when containers were created. However, as it is not possible to edit a container without invalidating the signature, &lt;a href=&apos;https://www.id.ee/en/help-and-instructions/signing-id-software/user-guides#different-levels-of-&apos;&gt;a warning&lt;/a&gt; is displayed.</source>
+        <translation>The signature is valid, but the container has a specific feature. Usually, this feature has arisen accidentally when containers were created. However, as it is not possible to edit a container without invalidating the signature, &lt;a href=&apos;https://www.id.ee/en/help-and-instructions/signing-id-software/user-guides#different-levels-of-&apos;&gt;a warning&lt;/a&gt; is displayed.</translation>
     </message>
     <message>
         <source>Unknown error</source>
@@ -2645,8 +2645,8 @@ Additional licenses and components</translation>
         <translation>This is an invalid signature or malformed digitally signed file. The signature is not valid.</translation>
     </message>
     <message>
-        <source>Signature status is displayed &quot;unknown&quot; if you don&apos;t have all validity confirmation service certificates and/or certificate authority certificates installed into your computer (&lt;a href=&apos;https://www.id.ee/en/article/digidoc4-client-error-ocsp-responder-is-not-trusted-no-certificate-for-this-responder-in-local-certstore/&apos;&gt;additional information&lt;/a&gt;).</source>
-        <translation>Signature status is displayed &quot;unknown&quot; if you don&apos;t have all validity confirmation service certificates and/or certificate authority certificates installed into your computer (&lt;a href=&apos;https://www.id.ee/en/article/digidoc4-client-error-ocsp-responder-is-not-trusted-no-certificate-for-this-responder-in-local-certstore/&apos;&gt;additional information&lt;/a&gt;).</translation>
+        <source>Signature status is displayed &quot;unknown&quot; if you don&apos;t have all validity confirmation service certificates and/or certificate authority certificates installed into your computer (&lt;a href=&apos;https://www.id.ee/en/help-and-instructions/installing-and-using-software/troubleshooting#digidoc4&apos;&gt;additional information&lt;/a&gt;).</source>
+        <translation>Signature status is displayed &quot;unknown&quot; if you don&apos;t have all validity confirmation service certificates and/or certificate authority certificates installed into your computer (&lt;a href=&apos;https://www.id.ee/en/help-and-instructions/installing-and-using-software/troubleshooting#digidoc4&apos;&gt;additional information&lt;/a&gt;).</translation>
     </message>
     <message>
         <source>Signer&apos;s Certificate issuer</source>
@@ -2963,8 +2963,8 @@ Additional licenses and components</translation>
         <translation>Change PIN%1</translation>
     </message>
     <message>
-        <source>The PUK code cannot be changed on the ID-card in the reader.&lt;br /&gt;If you have forgotten the PUK code of your ID-card then you can view it from the Police and Border Guard Board portal.&lt;br /&gt;&lt;a href=&quot;https://www.id.ee/en/article/pin-and-puk-codes-security-recommendations/&quot;&gt;Additional information&lt;/a&gt;.</source>
-        <translation>The PUK code cannot be changed on the ID-card in the reader.&lt;br /&gt;If you have forgotten the PUK code of your ID-card then you can view it from the Police and Border Guard Board portal.&lt;br /&gt;&lt;a href=&quot;https://www.id.ee/en/article/pin-and-puk-codes-security-recommendations/&quot;&gt;Additional information&lt;/a&gt;.</translation>
+        <source>The PUK code cannot be changed on the ID-card in the reader.&lt;br /&gt;If you have forgotten the PUK code of your ID-card then you can view it from the Police and Border Guard Board portal.&lt;br /&gt;&lt;a href=&quot;https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes#turvalisus&quot;&gt;Additional information&lt;/a&gt;.</source>
+        <translation>The PUK code cannot be changed on the ID-card in the reader.&lt;br /&gt;If you have forgotten the PUK code of your ID-card then you can view it from the Police and Border Guard Board portal.&lt;br /&gt;&lt;a href=&quot;https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes#turvalisus&quot;&gt;Additional information&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>PUK code is blocked because the PUK code has been entered 3 times incorrectly.&lt;br/&gt;You can not unblock the PUK code yourself.&lt;br/&gt;As long as the PUK code is blocked, all eID options can be used, except PUK-code.&lt;br/&gt;</source>
@@ -3087,8 +3087,8 @@ Additional licenses and components</translation>
         <translation>Check certificate status</translation>
     </message>
     <message>
-        <source>Read more &lt;a href=&quot;https://www.id.ee/en/article/validity-of-id-card-certificates/&quot;&gt;here&lt;/a&gt;.</source>
-        <translation>Read more &lt;a href=&quot;https://www.id.ee/en/article/validity-of-id-card-certificates/&quot;&gt;here&lt;/a&gt;.</translation>
+        <source>Read more &lt;a href=&quot;https://www.id.ee/en/means-eid/id-card/certificate-information&quot;&gt;here&lt;/a&gt;.</source>
+        <translation>Read more &lt;a href=&quot;https://www.id.ee/en/means-eid/id-card/certificate-information&quot;&gt;here&lt;/a&gt;.</translation>
     </message>
     <message>
         <source>PIN%1 can not be used because the certificate has expired.</source>
@@ -3153,16 +3153,16 @@ Additional licenses and components</translation>
         </translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/article/digital-signing-and-electronic-signatures/</source>
-        <translation>https://www.id.ee/en/article/digital-signing-and-electronic-signatures/</translation>
+        <source>https://www.id.ee/en/help-and-instructions/signing-id-software/user-guides#different-levels-of-</source>
+        <translation>https://www.id.ee/en/help-and-instructions/signing-id-software/user-guides#different-levels-of-</translation>
     </message>
     <message>
         <source>More information</source>
         <translation>More information</translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/article/digidoc-container-format-life-cycle-2/</source>
-        <translation>https://www.id.ee/en/article/digidoc-container-format-life-cycle-2/</translation>
+        <source>https://www.id.ee/en/developer-and-administrator/developers/digidoc-libraries#toetatud-failiformaadid</source>
+        <translation>https://www.id.ee/en/developer-and-administrator/developers/digidoc-libraries#toetatud-failiformaadid</translation>
     </message>
     <message>
         <source>The current file is a DigiDoc container that is not supported officially any longer. You are not allowed to add or remove signatures to this container.</source>
@@ -3193,8 +3193,8 @@ Additional licenses and components</translation>
         <translation>Additional information</translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/</source>
-        <translation>https://www.id.ee/en/article/changing-id-card-pin-codes-and-puk-code/</translation>
+        <source>https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes#muutmine</source>
+        <translation>https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes#muutmine</translation>
     </message>
     <message>
         <source>This ASiC-S container contains XAdES signature. You are not allowed to add or remove signatures to this container.</source>
@@ -3209,8 +3209,8 @@ Additional licenses and components</translation>
         <translation>The encrypted container contains a cryptographic algorithm or recipient type that is not supported in this DigiDoc4 application version. Please make sure that you are using the latest DigiDoc4 application version.</translation>
     </message>
     <message>
-        <source>https://www.id.ee/en/article/install-id-software/</source>
-        <translation>https://www.id.ee/en/article/install-id-software/</translation>
+        <source>https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application</source>
+        <translation>https://www.id.ee/en/id-software/id-software-computers/installing-digidoc4-application</translation>
     </message>
 </context>
 </TS>

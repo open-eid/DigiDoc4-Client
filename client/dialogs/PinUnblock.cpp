@@ -46,7 +46,7 @@ PinUnblock::PinUnblock(QSmartCardData::PinType type, QSmartCard::PinAction actio
 			? tr("If you have forgotten the PUK code for your ID card, please visit "
 				"<a href=\"https://www.politsei.ee/en/\">the Police and Border Guard Board service center</a> to obtain new PIN codes.")
 			: tr("If you have forgotten the PUK code of your ID-card then you can view it from the Police and Border Guard Board portal. "
-				"<a href=\"https://www.id.ee/en/article/my-pin-is-blocked-locked/\">Additional information</a>"));
+				"<a href=\"https://www.id.ee/en/means-eid/id-card/id-card-pin-and-puk-codes#blokeeritud\">Additional information</a>"));
 		break;
 	case QSmartCard::ActivateWithPuk:
 	case QSmartCard::ChangeWithPuk:

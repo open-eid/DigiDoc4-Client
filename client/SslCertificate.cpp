@@ -265,7 +265,7 @@ QString SslCertificate::toString( const QString &format ) const
 
 SslCertificate::CertType SslCertificate::type() const
 {
-	// https://www.id.ee/wp-content/uploads/2022/02/cp_esteid_01.10.2018_version1.0.pdf
+	// https://www.id.ee/sites/default/files/documents/2026-10/cp_esteid_01.10.2018_v1.0.pdf
 	for(QString p: policies())
 	{
 		p.remove(QLatin1String("2.999."));

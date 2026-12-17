@@ -379,6 +379,6 @@ void AddRecipients::showResult(const QList<QSslCertificate> &result, int resultC
 		WarningDialog::create(this)
 			->withTitle(tr("Person or company does not own a valid certificate"))
 			->withRichText(tr("It is necessary to have a valid certificate for encryption.<br />"
-				"<a href='https://www.id.ee/en/article/encryption-and-decryption-of-documents/'>Read more about it</a>."))
+				"<a href='https://www.id.ee/en/help-and-instructions/encryption-id-software/user-guides#krüpteerimine-digidoc4'>Read more about it</a>."))
 			->open();
 }
