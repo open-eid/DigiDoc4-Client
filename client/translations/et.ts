@@ -1278,6 +1278,10 @@
         <translation>Laadi kõik failid alla</translation>
     </message>
     <message>
+        <source>To encrypt, add at least one recipient – a person (personal code) or an organisation (registry code) who is allowed to decrypt the data. Add your own personal code if you want to decrypt the envelope later.</source>
+        <translation>Krüpteerimiseks tuleb lisada vähemalt üks adressaat – isik (isikukood) või asutus (registrikood), kellel on õigus andmeid dekrüpteerida. Lisa enda isikukood, kui soovid hiljem ümbrikut dekrüpteerida.</translation>
+    </message>
+    <message>
         <source>+ Add more files</source>
         <translation>+ Lisa veel faile</translation>
     </message>

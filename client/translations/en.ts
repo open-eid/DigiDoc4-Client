@@ -1278,6 +1278,10 @@
         <translation>Download all files</translation>
     </message>
     <message>
+        <source>To encrypt, add at least one recipient – a person (personal code) or an organisation (registry code) who is allowed to decrypt the data. Add your own personal code if you want to decrypt the envelope later.</source>
+        <translation>To encrypt, add at least one recipient – a person (personal code) or an organisation (registry code) who is allowed to decrypt the data. Add your own personal code if you want to decrypt the envelope later.</translation>
+    </message>
+    <message>
         <source>+ Add more files</source>
         <translation>+ Add more files</translation>
     </message>

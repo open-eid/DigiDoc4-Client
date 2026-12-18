@@ -16,6 +16,7 @@ ItemList::ItemList(QWidget *parent)
 	ui->download->hide();
 	ui->count->hide();
 	ui->infoIcon->hide();
+	ui->emptyText->hide();
 	ui->add->hide();
 	connect(ui->add, &QToolButton::clicked, this, &ItemList::add);
 }
@@ -64,6 +65,7 @@ void ItemList::addWidget(Item *widget, int index, QWidget *tabIndex)
 	widget->show();
 	items.push_back(widget);
 	widget->initTabOrder(tabIndex);
+	updateEmptyText();
 }
 
 void ItemList::addWidget(Item *widget)
@@ -98,6 +100,7 @@ void ItemList::clear()
 
 	for(auto it = items.begin(); it != items.end(); it = items.erase(it))
 		(*it)->deleteLater();
+	updateEmptyText();
 }
 
 int ItemList::index(Item *item) const
@@ -108,6 +111,7 @@ int ItemList::index(Item *item) const
 void ItemList::init(ListType item, const char *header)
 {
 	ui->listHeader->setText(tr(title = header));
+	listType = item;
 
 	switch(item)
 	{
@@ -130,6 +134,7 @@ void ItemList::init(ListType item, const char *header)
 		break;
 	}
 	ui->add->setText(tr(addTitle));
+	updateEmptyText();
 }
 
 void ItemList::remove(Item *item)
@@ -142,6 +147,7 @@ void ItemList::removeItem(int row)
 {
 	if(row < items.size())
 		items.takeAt(row)->deleteLater();
+	updateEmptyText();
 }
 
 void ItemList::setRecipientTooltip()
@@ -156,4 +162,12 @@ void ItemList::stateChange( ContainerState state )
 
 	for(auto item: items)
 		item->stateChange(state);
+	updateEmptyText();
+}
+
+void ItemList::updateEmptyText()
+{
+	const bool empty = listType == ItemAddress && state == UnencryptedContainer && items.isEmpty();
+	ui->emptyText->setVisible(empty);
+	ui->header->setHidden(empty);
 }

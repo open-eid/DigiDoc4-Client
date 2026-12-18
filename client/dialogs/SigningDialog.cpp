@@ -52,8 +52,7 @@ SigningDialog::SigningDialog(DigiDoc *doc, QWidget *parent)
 	// ID-card tab
 	ui->noCardIcon->load(QStringLiteral(":/images/icon_IDkaart_red.svg"));
 	updateCards(qApp->cryptoManager()->cache());
-	if(ui->pin->isVisibleTo(this))
-		ui->pin->setFocus();
+	PinLogin::focusPin(ui->pin);
 	connect(qApp->cryptoManager(), &QCryptoManager::cacheChanged, this, &SigningDialog::updateCards);
 	connect(ui->pin, &QLineEdit::textEdited, this, [this] {
 		PinLogin::clearError(ui);
@@ -61,8 +60,10 @@ SigningDialog::SigningDialog(DigiDoc *doc, QWidget *parent)
 	});
 	connect(ui->pin, &QLineEdit::returnPressed, ui->sign, &QPushButton::click);
 	connect(ui->tabs, &QTabBar::currentChanged, this, [this](int index) {
-		if(index == IDCard)
+		if(index == IDCard) {
 			updateSelection();
+			PinLogin::focusPin(ui->pin);
+		}
 		else
 			ui->sign->setEnabled(true);
 	});
@@ -222,6 +223,7 @@ void SigningDialog::updateCards(QList<TokenData> tokens)
 		auto *w = new CardListItem(ui->cardListContainer);
 		w->update(token, token == m_selectedToken);
 		connect(w, &CardListItem::selected, this, &SigningDialog::updateSelection);
+		connect(w, &CardListItem::clicked, this, [this] { PinLogin::focusPin(ui->pin); });
 		ui->cardListContainer->layout()->addWidget(w);
 		w->show();
 		any = true;

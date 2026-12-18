@@ -38,6 +38,13 @@ font-weight: 700;
 }
 #labelCert {
 color: #07142A;
+margin-bottom: 24px;
+}
+#infoPin {
+margin-top: 40px;
+}
+#labelPin {
+margin-top: 40px;
 }
 #progressCode {
 color: #003168;
@@ -122,7 +129,7 @@ background-color: #82A9D3;
     <widget class="QWidget" name="formPage" native="true">
      <layout class="QVBoxLayout" name="formLayout">
       <property name="spacing">
-       <number>32</number>
+       <number>40</number>
       </property>
       <property name="leftMargin">
        <number>40</number>
@@ -196,7 +203,7 @@ background-color: #82A9D3;
        <widget class="QWidget" name="tabIDCard">
         <layout class="QVBoxLayout" name="tabIDCardLayout">
          <property name="spacing">
-          <number>12</number>
+          <number>0</number>
          </property>
          <property name="leftMargin">
           <number>0</number>
