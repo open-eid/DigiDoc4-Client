@@ -4,15 +4,17 @@
 #include "Diagnostics.h"
 
 #include "Common.h"
+#include "Utils.h"
 
 #include <CDoc.h>
 
 #include <QtCore/QCoreApplication>
+#include <QtCore/QDir>
+#include <QtCore/QFileInfo>
 #include <QtCore/QProcess>
 #include <QtCore/QRegularExpression>
 #include <QtCore/QSettings>
 #include <QtCore/QTextStream>
-#include <QtCore/QVector>
 #include <QtNetwork/QSslSocket>
 
 #include <qt_windows.h>
@@ -21,28 +23,43 @@
 
 using namespace Qt::StringLiterals;
 
+static QString lastError()
+{
+	DWORD error = GetLastError();
+	return Diagnostics::tr("Unknown - error %1").arg(error);
+}
+
+static QString systemDirectory()
+{
+	QString path(MAX_PATH, Qt::Uninitialized);
+	UINT len = GetSystemDirectoryW(reinterpret_cast<wchar_t*>(path.data()), MAX_PATH);
+	path.resize(len < MAX_PATH ? len : 0);
+	return path;
+}
+
 static QString getUserRights()
 {
 	HANDLE hToken {};
 	if ( !OpenThreadToken( GetCurrentThread(), TOKEN_QUERY, TRUE, &hToken ) )
 	{
 		if ( GetLastError() != ERROR_NO_TOKEN )
-			return Diagnostics::tr( "Unknown - error %1" ).arg( GetLastError() );
+			return lastError();
 		if ( !OpenProcessToken( GetCurrentProcess(), TOKEN_QUERY, &hToken ) )
-			return Diagnostics::tr( "Unknown - error %1" ).arg( GetLastError() );
+			return lastError();
 	}
+	auto token = make_unique_ptr<CloseHandle>(hToken);
 
 	DWORD dwLength {};
 	if(!GetTokenInformation(hToken, TokenGroups, nullptr, dwLength, &dwLength))
 	{
 		if( GetLastError() != ERROR_INSUFFICIENT_BUFFER )
-			return Diagnostics::tr( "Unknown - error %1" ).arg( GetLastError() );
+			return lastError();
 	}
 
 	QByteArray tokenGroupsBuffer(dwLength, 0);
 	auto *pGroup = PTOKEN_GROUPS(tokenGroupsBuffer.data());
 	if ( !GetTokenInformation( hToken, TokenGroups, pGroup, dwLength, &dwLength ) )
-		return Diagnostics::tr("Unknown - error %1").arg(GetLastError());
+		return lastError();
 
 	QString rights = Diagnostics::tr( "User" );
 	SID_IDENTIFIER_AUTHORITY NtAuthority = SECURITY_NT_AUTHORITY;
@@ -61,15 +78,11 @@ static QString getUserRights()
 
 QStringList Diagnostics::packages(const QStringList &names, bool withName)
 {
+	const QRegularExpression match(names.join('|').prepend('^'), QRegularExpression::CaseInsensitiveOption);
 	QStringList packages;
 	for(auto group: {"HKEY_LOCAL_MACHINE"_L1, "HKEY_CURRENT_USER"_L1})
 	{
-		static const QVector<QSettings::Format> formats = []() -> QVector<QSettings::Format> {
-			if(QSysInfo::currentCpuArchitecture().contains("64"_L1))
-				return {QSettings::Registry32Format, QSettings::Registry64Format};
-			return {QSettings::Registry32Format};
-		}();
-		for(QSettings::Format format: formats)
+		for(auto format: {QSettings::Registry32Format, QSettings::Registry64Format})
 		{
 			QSettings s("%1\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall"_L1.arg(group), format);
 			for(const auto groups = s.childGroups(); const QString &key: groups)
@@ -80,7 +93,7 @@ QStringList Diagnostics::packages(const QStringList &names, bool withName)
 				QString type = s.value("/ReleaseType"_L1).toString();
 				if(!type.contains("Update"_L1, Qt::CaseInsensitive) &&
 					!name.contains("Update"_L1, Qt::CaseInsensitive) &&
-					name.contains(QRegularExpression(names.join('|').prepend('^'), QRegularExpression::CaseInsensitiveOption)))
+					name.contains(match))
 					packages.append(packageName(name, version, withName));
 				s.endGroup();
 			}
@@ -98,7 +111,7 @@ void Diagnostics::run()
 	QLocale::Language language = QLocale::system().language();
 	QString locale = (language == QLocale::C ? u"English/United States"_s : QLocale::languageToString( language ) );
 	CPINFOEX CPInfoEx {};
-	if( GetCPInfoEx( GetConsoleCP(), 0, &CPInfoEx ) != 0 )
+	if(GetCPInfoEx(CP_ACP, 0, &CPInfoEx) != 0)
 		locale.append(" / ").append(QString::fromWCharArray(CPInfoEx.CodePageName));
 	s << locale << "<br />";
 	emit update( info );
@@ -115,7 +128,7 @@ void Diagnostics::run()
 	emit update( info );
 	info.clear();
 
-	s << "<b>" << tr("OS:") << "</b> " << Common::applicationOs() << "<br /><br /";
+	s << "<b>" << tr("OS:") << "</b> " << Common::applicationOs() << "<br /><br />";
 	emit update( info );
 	info.clear();
 
@@ -126,25 +139,40 @@ void Diagnostics::run()
 		<< "OpenSSL current (" << QSslSocket::sslLibraryVersionString() << ")<br />"
 		<< "libcdoc (" << QLatin1String(libcdocVer.data(), libcdocVer.size()) << ")<br />";
 
-	QByteArray path = qgetenv("PATH");
-	qputenv("PATH", path
-		+ ";C:\\Program Files\\Open-EID"
-		+ ";C:\\Program Files\\EstIDMinidriver Minidriver"
-		+ ";C:\\Program Files (x86)\\EstIDMinidriver Minidriver");
-	SetDllDirectory(LPCWSTR(QCoreApplication::applicationDirPath().utf16()));
+	QStringList dirs{
+		QCoreApplication::applicationDirPath(),
+		systemDirectory(),
+		u"C:/Program Files/Open-EID"_s,
+		u"C:/Program Files/EstIDMinidriver Minidriver"_s,
+		u"C:/Program Files (x86)/EstIDMinidriver Minidriver"_s};
+	// An empty path would make QDir search the current directory
+	dirs.removeAll(QString());
 	static const QStringList dlls{
 		"digidocpp", "qdigidoc4.exe", "EsteidShellExtensionV2.dll", "id-updater.exe", "web-eid.exe",
 		"EstIDMinidriver", "EstIDMinidriver64", "EestiMinidriver", "EestiMinidriver64", "estgsv4md", "estgsv4md64",
-		"zlib1", "z", "libxml2", "libxmlsec1", "libxmlsec1-openssl",
-		"msvcp140", "msvcp140_1", "msvcp140_2", "vcruntime140", "vcruntime140_1"};
+		"zlib1", "z", "libz", "libxml2", "libxmlsec1", "libxmlsec1-openssl",
+		"msvcp140", "msvcp140_atomic_wait", "msvcp140_1", "msvcp140_2", "vcruntime140", "vcruntime140_1"};
 	for(const QString &lib: dlls)
 	{
+		QString fileName = lib.contains('.') ? lib : lib + ".dll"_L1;
+		QString path;
+		for(const QString &dir: dirs)
+		{
+			if(QFileInfo file(QDir(dir), fileName); file.exists())
+			{
+				// LoadLibraryEx, used by GetFileVersionInfo, does not accept forward slashes
+				path = QDir::toNativeSeparators(file.absoluteFilePath());
+				break;
+			}
+		}
+		if(path.isEmpty())
+			continue;
 		DWORD infoHandle {};
-		DWORD sz = GetFileVersionInfoSize(LPCWSTR(lib.utf16()), &infoHandle);
+		DWORD sz = GetFileVersionInfoSizeW(qUtf16Printable(path), &infoHandle);
 		if( !sz )
 			continue;
-		QByteArray data(int(sz * 2), 0);
-		if( !GetFileVersionInfoW( LPCWSTR(lib.utf16()), 0, sz, data.data() ) )
+		QByteArray data(int(sz), 0);
+		if(!GetFileVersionInfoW(qUtf16Printable(path), 0, sz, data.data()))
 			continue;
 		VS_FIXEDFILEINFO *info {};
 		UINT len {};
@@ -156,8 +184,6 @@ void Diagnostics::run()
 			.arg( HIWORD(info->dwFileVersionLS) )
 			.arg( LOWORD(info->dwFileVersionLS) ) << "<br />";
 	}
-	qputenv("PATH", path);
-	SetDllDirectory(nullptr);
 
 	s << "<br />";
 	emit update( info );
@@ -166,12 +192,13 @@ void Diagnostics::run()
 	QString certprop = tr("Not found");
 	if(SC_HANDLE h = OpenSCManager(nullptr, nullptr, SC_MANAGER_CONNECT))
 	{
-		if( SC_HANDLE s = OpenService( h, L"CertPropSvc", SERVICE_QUERY_STATUS ))
+		if(SC_HANDLE svc = OpenService(h, L"CertPropSvc", SERVICE_QUERY_STATUS))
 		{
-			SERVICE_STATUS status {};
-			QueryServiceStatus( s, &status );
-			certprop = status.dwCurrentState == SERVICE_RUNNING ? tr("Running") : tr("Not running");
-			CloseServiceHandle( s );
+			if(SERVICE_STATUS status {}; QueryServiceStatus(svc, &status))
+				certprop = status.dwCurrentState == SERVICE_RUNNING ? tr("Running") : tr("Not running");
+			else
+				certprop = lastError();
+			CloseServiceHandle(svc);
 		}
 		CloseServiceHandle( h );
 	}
