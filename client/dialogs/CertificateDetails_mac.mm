@@ -5,50 +5,59 @@
 
 #include "SslCertificate.h"
 
+#include <QtCore/QCoreApplication>
 #include <QtCore/QDir>
-#include <QtCore/QFile>
-#include <QtCore/QUrl>
+#include <QtCore/QTemporaryFile>
 
 #import <QuickLookUI/QuickLookUI.h>
 
+#include <memory>
+
 @interface CertPreview : NSResponder <QLPreviewPanelDataSource>
-@property (nonatomic, copy) NSURL *certUrl;
+{
+@public
+	std::unique_ptr<QTemporaryFile> file;
+}
 @end
 
 @implementation CertPreview
 
 - (NSInteger)numberOfPreviewItemsInPreviewPanel:(QLPreviewPanel *)panel
 {
-	return 1;
+	return file ? 1 : 0;
 }
 
 - (id<QLPreviewItem>)previewPanel:(QLPreviewPanel *)panel previewItemAtIndex:(NSInteger)index
 {
 	Q_UNUSED(panel)
-	return self.certUrl;
+	return file ? [NSURL fileURLWithPath:file->fileName().toNSString()] : nil;
 }
 
 @end
 
 
-void CertificateDetails::showCertificate(const QSslCertificate &cert, QWidget *parent, const QString &suffix)
+void CertificateDetails::showCertificate(const QSslCertificate &cert, QWidget *parent)
 {
-	QString name = cert.subjectInfo("serialNumber").join('_');
-	if(name.isNull() || name.isEmpty())
-		name = QString::fromUtf8(cert.serialNumber());
-	QString path = QStringLiteral("%1/%2%3.cer").arg(QDir::tempPath(), name, suffix);
+	const QByteArray pem = cert.toPem();
+	auto file = std::make_unique<QTemporaryFile>(QDir::tempPath() + QStringLiteral("/XXXXXX.cer"));
+	if(!file->open() || file->write(pem) != pem.size() || !file->flush())
+	{
+		showError(parent, file->errorString());
+		return;
+	}
 
 	static CertPreview *cp;
 	static dispatch_once_t onceToken;
 	dispatch_once(&onceToken, ^{
 		cp = [CertPreview new];
+		[NSNotificationCenter.defaultCenter addObserverForName:NSWindowWillCloseNotification
+			object:QLPreviewPanel.sharedPreviewPanel queue:nil usingBlock:^(NSNotification *) {
+				cp->file.reset();
+			}];
+		QObject::connect(qApp, &QCoreApplication::aboutToQuit, qApp, [] { cp->file.reset(); });
 	});
 
-	if(cp.certUrl != nullptr)
-		QFile::remove(QUrl::fromNSURL(cp.certUrl).toLocalFile());
-	if(QFile f(path); f.open(QIODevice::WriteOnly))
-		f.write(cert.toPem());
-	cp.certUrl = [NSURL fileURLWithPath:path.toNSString()];
+	cp->file = std::move(file);
 
 	auto qlPanel = QLPreviewPanel.sharedPreviewPanel;
 	if (qlPanel.isVisible)

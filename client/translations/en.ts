@@ -401,6 +401,10 @@
         <translation>Key usage</translation>
     </message>
     <message>
+        <source>Failed to show certificate</source>
+        <translation>Failed to show certificate</translation>
+    </message>
+    <message>
         <source>Certificates (*.cer *.crt *.pem)</source>
         <translation>Certificates (*.cer *.crt *.pem)</translation>
     </message>
