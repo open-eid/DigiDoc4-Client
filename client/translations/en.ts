@@ -393,6 +393,10 @@
         <translation>Authority key identifier</translation>
     </message>
     <message>
+        <source>Authority information access</source>
+        <translation>Authority information access</translation>
+    </message>
+    <message>
         <source>Subject key identifier</source>
         <translation>Subject key identifier</translation>
     </message>

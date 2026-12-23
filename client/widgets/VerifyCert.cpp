@@ -39,45 +39,49 @@ VerifyCert::VerifyCert(QWidget *parent)
 			pinType == QSmartCardData::Pin1Type ? QStringLiteral("-auth") : QStringLiteral("-sign"));
 	});
 	connect(ui->checkCert, &QToolButton::clicked, this, [this] {
-		auto *dlg = WarningDialog::create(this);
-		QString readMore = tr("Read more <a href=\"https://www.id.ee/en/means-eid/id-card/certificate-information\">here</a>.");
-		switch(c.validateOnline())
-		{
-		case SslCertificate::Good:
-			if(SslCertificate::CertType::TempelType == c.type())
-				dlg->withTitle(tr("Certificate is valid"));
-			else if(c.keyUsage().contains(SslCertificate::NonRepudiation))
-				dlg->withTitle(tr("Your ID-card signing certificate is valid"));
-			else
-				dlg->withTitle(tr("Your ID-card authentication certificate is valid"));
-			break;
-		case SslCertificate::Revoked:
-			if(SslCertificate::CertType::TempelType == c.type())
-				dlg->withTitle(tr("Certificate is not valid"))
-					->withRichText(tr("A valid certificate is required for electronic use. ") + readMore);
-			else if(c.keyUsage().contains(SslCertificate::NonRepudiation))
-				dlg->withTitle(tr("Your ID-card signing certificate is not valid"))
-					->withRichText(tr("You need valid certificates to use your ID-card electronically. ") + readMore);
-			else
-				dlg->withTitle(tr("Your ID-card authentication certificate is not valid"))
-					->withRichText(tr("You need valid certificates to use your ID-card electronically. ") + readMore);
-			break;
-		case SslCertificate::Unknown:
-			if(SslCertificate::CertType::TempelType == c.type())
-				dlg->withTitle(tr("Certificate status is unknown"))
-					->withRichText(tr("A valid certificate is required for electronic use. ") + readMore);
-			else if(c.keyUsage().contains(SslCertificate::NonRepudiation))
-				dlg->withTitle(tr("Your ID-card signing certificate status is unknown"))
-					->withRichText(tr("You need valid certificates to use your ID-card electronically. ") + readMore);
-			else
-				dlg->withTitle(tr("Your ID-card authentication certificate status is unknown"))
-					->withRichText(tr("You need valid certificates to use your ID-card electronically. ") + readMore);
-			break;
-		default:
-			dlg->withTitle(tr("Certificate status check failed"))
-				->withText(tr("Please check your internet connection."));
-		}
-		dlg->open();
+		ui->checkCert->setEnabled(false);
+		c.validateOnline(this, [this, cert = c](SslCertificate::Validity validity) {
+			ui->checkCert->setEnabled(true);
+			auto *dlg = WarningDialog::create(this);
+			QString readMore = tr("Read more <a href=\"https://www.id.ee/en/means-eid/id-card/certificate-information\">here</a>.");
+			switch(validity)
+			{
+			case SslCertificate::Good:
+				if(SslCertificate::CertType::TempelType == cert.type())
+					dlg->withTitle(tr("Certificate is valid"));
+				else if(cert.keyUsage().contains(SslCertificate::NonRepudiation))
+					dlg->withTitle(tr("Your ID-card signing certificate is valid"));
+				else
+					dlg->withTitle(tr("Your ID-card authentication certificate is valid"));
+				break;
+			case SslCertificate::Revoked:
+				if(SslCertificate::CertType::TempelType == cert.type())
+					dlg->withTitle(tr("Certificate is not valid"))
+						->withRichText(tr("A valid certificate is required for electronic use. ") + readMore);
+				else if(cert.keyUsage().contains(SslCertificate::NonRepudiation))
+					dlg->withTitle(tr("Your ID-card signing certificate is not valid"))
+						->withRichText(tr("You need valid certificates to use your ID-card electronically. ") + readMore);
+				else
+					dlg->withTitle(tr("Your ID-card authentication certificate is not valid"))
+						->withRichText(tr("You need valid certificates to use your ID-card electronically. ") + readMore);
+				break;
+			case SslCertificate::Unknown:
+				if(SslCertificate::CertType::TempelType == cert.type())
+					dlg->withTitle(tr("Certificate status is unknown"))
+						->withRichText(tr("A valid certificate is required for electronic use. ") + readMore);
+				else if(cert.keyUsage().contains(SslCertificate::NonRepudiation))
+					dlg->withTitle(tr("Your ID-card signing certificate status is unknown"))
+						->withRichText(tr("You need valid certificates to use your ID-card electronically. ") + readMore);
+				else
+					dlg->withTitle(tr("Your ID-card authentication certificate status is unknown"))
+						->withRichText(tr("You need valid certificates to use your ID-card electronically. ") + readMore);
+				break;
+			default:
+				dlg->withTitle(tr("Certificate status check failed"))
+					->withText(tr("Please check your internet connection."));
+			}
+			dlg->open();
+		});
 	});
 
 	clear();

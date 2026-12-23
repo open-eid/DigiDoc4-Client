@@ -7,6 +7,8 @@
 
 #include <QtCore/QCoreApplication>
 
+#include <functional>
+
 template<class Key,class T> class QHash;
 template<class Key,class T> class QMultiHash;
 
@@ -91,9 +93,7 @@ public:
 	QByteArray	subjectKeyIdentifier() const;
 	QString		toString( const QString &format ) const;
 	CertType	type() const;
-	Validity	validateOnline() const;
-
-	QByteArray	publicKeyDer();
+	void		validateOnline(QObject *context, std::function<void (Validity)> &&callback) const;
 
 private:
 	template<auto D>

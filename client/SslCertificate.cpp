@@ -3,6 +3,7 @@
 
 #include "SslCertificate.h"
 
+#include "CheckConnection.h"
 #include "Common.h"
 #include "Utils.h"
 
@@ -12,6 +13,7 @@
 #include <QtCore/QDebug>
 #include <QtCore/QRegularExpression>
 #include <QtCore/QStringList>
+#include <QtCore/QTimer>
 #include <QtNetwork/QNetworkReply>
 #include <QtNetwork/QNetworkRequest>
 #include <QtNetwork/QSslKey>
@@ -19,6 +21,8 @@
 #include <openssl/core_names.h>
 #include <openssl/ocsp.h>
 #include <openssl/x509v3.h>
+
+#include <utility>
 
 template<typename> struct free_argument;
 template<class T, class R>
@@ -38,6 +42,17 @@ static auto toQByteArray(T &x)
     const auto *str = std::to_address(x);
     return QByteArray((const char*)ASN1_STRING_get0_data(str),
                       ASN1_STRING_length(str));
+}
+
+template <auto Func, auto Free>
+static auto d2iDer(const QByteArray &der)
+{
+	const auto *p = (const unsigned char*)der.constData();
+	auto result = make_unique_ptr<Free>(der.isEmpty() || !std::in_range<long>(der.size()) ?
+		nullptr : Func(nullptr, &p, long(der.size())));
+	if(p != (const unsigned char*)der.constEnd())
+		result.reset();
+	return result;
 }
 
 template <auto Func, typename Arg>
@@ -221,9 +236,8 @@ QStringList SslCertificate::policies() const
 	for(int i = 0; i < sk_POLICYINFO_num(cp.get()); ++i)
 	{
 		POLICYINFO *pi = sk_POLICYINFO_value(cp.get(), i);
-		QByteArray buf(50, 0);
-		int len = OBJ_obj2txt(buf.data(), buf.size(), pi->policyid, 1);
-		if( len != NID_undef )
+		QByteArray buf(OBJ_obj2txt(nullptr, 0, pi->policyid, 1), 0);
+		if(!buf.isEmpty() && OBJ_obj2txt(buf.data(), int(buf.size() + 1), pi->policyid, 1) == buf.size())
 			list.append(buf);
 	}
 	return list;
@@ -266,9 +280,11 @@ QString SslCertificate::toString( const QString &format ) const
 SslCertificate::CertType SslCertificate::type() const
 {
 	// https://www.id.ee/sites/default/files/documents/2026-10/cp_esteid_01.10.2018_v1.0.pdf
-	for(QString p: policies())
+	for(const QString &policy: policies())
 	{
-		p.remove(QLatin1String("2.999."));
+		QStringView p = policy;
+		if(p.startsWith(QLatin1String("2.999.")))
+			p = p.sliced(6);
 		if(p.startsWith(QLatin1String("1.3.6.1.4.1.10015.1.3")) ||
 			p.startsWith(QLatin1String("1.3.6.1.4.1.10015.11.1")) ||
 			p.startsWith(QLatin1String("1.3.6.1.4.1.10015.3.3")) ||
@@ -313,54 +329,11 @@ SslCertificate::CertType SslCertificate::type() const
 	return UnknownType;
 }
 
-SslCertificate::Validity SslCertificate::validateOnline() const
+static SslCertificate::Validity validateResponse(const QByteArray &respData, X509 *issuerCert, OCSP_REQUEST *ocspReq, OCSP_CERTID *certId)
 {
-	QMultiHash<SslCertificate::AuthorityInfoAccess,QString> urls = authorityInfoAccess();
-	if(urls.isEmpty())
-		return Error;
-
-	QNetworkAccessManager m;
-
-	// Get issuer
-	QNetworkRequest r(urls.values(SslCertificate::ad_CAIssuers).first());
-	r.setRawHeader("User-Agent", QStringLiteral("%1/%2 (%3)")
-		.arg(QCoreApplication::applicationName(), QCoreApplication::applicationVersion(), Common::applicationOs()).toUtf8());
-	r.setTransferTimeout(15000);
-	QNetworkReply *repl = m.get(r);
-	waitForSignal(&m, &QNetworkAccessManager::finished);
-	QSslCertificate issuer(repl->readAll(), QSsl::Der);
-	repl->deleteLater();
-	if(issuer.isNull())
-		return Error;
-
-	// Verify cert
-	auto *cert = static_cast<X509 *>(handle());
-	auto *issuerCert = static_cast<X509 *>(issuer.handle());
-	if(EVP_PKEY *issuerKey = X509_get0_pubkey(issuerCert);
-		!issuerKey ||
-		X509_check_issued(issuerCert, cert) != X509_V_OK ||
-		X509_verify(cert, issuerKey) != 1)
-		return Invalid;
-
-	// Build request
-	auto ocspReq = make_unique_ptr<OCSP_REQUEST_free>(OCSP_REQUEST_new());
-	if(!ocspReq)
-		return Error;
-	OCSP_CERTID *certId = OCSP_cert_to_id(nullptr, cert, issuerCert);
-	if(!OCSP_request_add0_id(ocspReq.get(), certId))
-		return Error;
-
-	// Send request
-	r.setUrl(urls.values(SslCertificate::ad_OCSP).first());
-	r.setHeader(QNetworkRequest::ContentTypeHeader, "application/ocsp-request");
-	repl = m.post(r, i2dDer<i2d_OCSP_REQUEST>(ocspReq.get()));
-	waitForSignal(&m, &QNetworkAccessManager::finished);
-
+	using enum SslCertificate::Validity;
 	// Parse response
-	QByteArray respData = repl->readAll();
-	repl->deleteLater();
-	const unsigned char *p = (const unsigned char*)respData.constData();
-	auto resp = make_unique_ptr<OCSP_RESPONSE_free>(d2i_OCSP_RESPONSE(nullptr, &p, respData.size()));
+	auto resp = d2iDer<d2i_OCSP_RESPONSE, OCSP_RESPONSE_free>(respData);
 	if(!resp || OCSP_response_status(resp.get()) != OCSP_RESPONSE_STATUS_SUCCESSFUL)
 		return Error;
 
@@ -373,23 +346,71 @@ SslCertificate::Validity SslCertificate::validateOnline() const
 		return Error;
 	if(OCSP_basic_verify(basic.get(), nullptr, store.get(), OCSP_PARTIAL_CHAIN) <= 0)
 		return Invalid;
+	if(OCSP_check_nonce(ocspReq, basic.get()) == 0)
+		return Invalid;
 	int status = -1;
-	if(OCSP_resp_find_status(basic.get(), certId, &status, nullptr, nullptr, nullptr, nullptr) <= 0)
+	ASN1_GENERALIZEDTIME *thisUpdate{}, *nextUpdate{};
+	if(OCSP_resp_find_status(basic.get(), certId, &status, nullptr, nullptr, &thisUpdate, &nextUpdate) <= 0)
 		return Unknown;
-	return Validity(status);
+	if(OCSP_check_validity(thisUpdate, nextUpdate, 5 * 60, 15 * 60) != 1)
+		return Invalid;
+	return SslCertificate::Validity(status);
 }
 
-QByteArray
-SslCertificate::publicKeyDer()
+void SslCertificate::validateOnline(QObject *context, std::function<void (Validity)> &&callback) const
 {
-	QSslKey key = publicKey();
-	QByteArray der = key.toDer();
-	const uint8_t *p = (uint8_t *) der.data();
-	auto pkey = make_unique_ptr<EVP_PKEY_free>(d2i_PUBKEY(nullptr, &p, (long) der.size()));
-	if(!pkey) return {};
-	der.resize(i2d_PublicKey(pkey.get(), nullptr));
-    uint8_t *q = (uint8_t *) der.data();
-    if(i2d_PublicKey(pkey.get(), &q) != der.size())
-        der.clear();
-    return der;
+	QMultiHash<SslCertificate::AuthorityInfoAccess,QString> urls = authorityInfoAccess();
+	QString issuerUrl = urls.value(ad_CAIssuers), ocspUrl = urls.value(ad_OCSP);
+	if(issuerUrl.isEmpty() || ocspUrl.isEmpty())
+		return callback(Error);
+
+	// Deleting the context cancels the requests and the callback
+	auto *m = new LimitedNAM(context);
+	auto done = [m, callback = std::move(callback)](Validity result) {
+		m->deleteLater();
+		callback(result);
+	};
+
+	// Get issuer
+	QNetworkRequest r(issuerUrl);
+	r.setRawHeader("User-Agent", QStringLiteral("%1/%2 (%3)")
+		.arg(QCoreApplication::applicationName(), QCoreApplication::applicationVersion(), Common::applicationOs()).toUtf8());
+	r.setTransferTimeout(15000);
+	QNetworkReply *repl = m->get(r);
+	// The transfer timeout restarts with every byte, so a trickling response needs a deadline
+	QTimer::singleShot(30000, repl, &QNetworkReply::abort);
+	QObject::connect(repl, &QNetworkReply::finished, m, [self = *this, ocspUrl, r, repl, m, done]() mutable {
+		QSslCertificate issuer(repl->readAll(), QSsl::Der);
+		repl->deleteLater();
+		if(issuer.isNull())
+			return done(Error);
+
+		// Verify cert
+		auto *cert = static_cast<X509 *>(self.handle());
+		auto *issuerCert = static_cast<X509 *>(issuer.handle());
+		if(EVP_PKEY *issuerKey = X509_get0_pubkey(issuerCert);
+			!issuerKey ||
+			X509_check_issued(issuerCert, cert) != X509_V_OK ||
+			X509_verify(cert, issuerKey) != 1)
+			return done(Invalid);
+
+		// Build request
+		std::shared_ptr<OCSP_REQUEST> ocspReq(OCSP_REQUEST_new(), OCSP_REQUEST_free);
+		if(!ocspReq)
+			return done(Error);
+		OCSP_CERTID *certId = OCSP_cert_to_id(nullptr, cert, issuerCert);
+		if(!OCSP_request_add0_id(ocspReq.get(), certId) ||
+			!OCSP_request_add1_nonce(ocspReq.get(), nullptr, -1))
+			return done(Error);
+
+		// Send request
+		r.setUrl(ocspUrl);
+		r.setHeader(QNetworkRequest::ContentTypeHeader, "application/ocsp-request");
+		QNetworkReply *ocspRepl = m->post(r, i2dDer<i2d_OCSP_REQUEST>(ocspReq.get()));
+		QTimer::singleShot(30000, ocspRepl, &QNetworkReply::abort);
+		QObject::connect(ocspRepl, &QNetworkReply::finished, m, [ocspRepl, issuer, ocspReq, certId, done] {
+			ocspRepl->deleteLater();
+			done(validateResponse(ocspRepl->readAll(), static_cast<X509 *>(issuer.handle()), ocspReq.get(), certId));
+		});
+	});
 }
