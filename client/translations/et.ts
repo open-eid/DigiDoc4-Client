@@ -393,6 +393,10 @@
         <translation>Väljastaja võtme identifikaator</translation>
     </message>
     <message>
+        <source>Authority information access</source>
+        <translation>Väljastaja teabe juurdepääs</translation>
+    </message>
+    <message>
         <source>Subject key identifier</source>
         <translation>Subjekti võtmelühend</translation>
     </message>

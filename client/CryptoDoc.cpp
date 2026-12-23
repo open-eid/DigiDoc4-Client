@@ -8,7 +8,6 @@
 #include "TokenData.h"
 #include "QCryptoBackend.h"
 #include "Settings.h"
-#include "SslCertificate.h"
 #include "Utils.h"
 #include "dialogs/FileDialog.h"
 #include "dialogs/WarningDialog.h"
@@ -31,12 +30,16 @@ using namespace ria::qdigidoc4;
 
 Q_LOGGING_CATEGORY(CRYPTO, "qdigidoc4.crypto", QtWarningMsg)
 
+static std::vector<uint8_t> publicKeyDer(const QSslCertificate &cert)
+{
+	QByteArray der = cert.toDer();
+	return libcdoc::Certificate({der.cbegin(), der.cend()}).getPublicKey();
+}
+
 CKey::CKey(QSslCertificate _rcpt_cert) : lock(libcdoc::Lock::PUBLIC_KEY), rcpt_cert(_rcpt_cert) {
-	SslCertificate ssl(rcpt_cert);
 	lock.pk_type = (rcpt_cert.publicKey().algorithm() == QSsl::Ec) ? libcdoc::Algorithm::ECC : libcdoc::Algorithm::RSA;
-	QByteArray der = ssl.publicKeyDer();
-	lock.setBytes(libcdoc::Lock::RCPT_KEY, std::vector<uint8_t>(der.cbegin(), der.cend()));
-	der = rcpt_cert.toDer();
+	lock.setBytes(libcdoc::Lock::RCPT_KEY, publicKeyDer(rcpt_cert));
+	QByteArray der = rcpt_cert.toDer();
 	lock.setBytes(libcdoc::Lock::CERT, std::vector<uint8_t>(der.cbegin(), der.cend()));
 }
 
@@ -45,10 +48,8 @@ CKey::canDecrypt(const QSslCertificate &cert) const
 {
 	if(!lock.isPKI() || !isSupported())
 		return false;
-	const std::vector<uint8_t> &key = lock.getBytes(libcdoc::Lock::RCPT_KEY);
 	// RCPT_KEY is i2d_PublicKey, not the SubjectPublicKeyInfo QSslKey::toDer() gives
-	return SslCertificate(cert).publicKeyDer() ==
-		QByteArray::fromRawData((const char*)key.data(), qsizetype(key.size()));
+	return publicKeyDer(cert) == lock.getBytes(libcdoc::Lock::RCPT_KEY);
 }
 
 bool

@@ -5,6 +5,34 @@
 
 #include <QtNetwork/QNetworkReply>
 
+class LimitedNAM final: public QNetworkAccessManager
+{
+public:
+	using QNetworkAccessManager::QNetworkAccessManager;
+protected:
+	QNetworkReply *createRequest(Operation op, const QNetworkRequest &req, QIODevice *data) final
+	{
+		constexpr qint64 MAX_REPLY_SIZE = 1024 * 1024;
+		QNetworkRequest limitedReq = req;
+		limitedReq.setDecompressedSafetyCheckThreshold(MAX_REPLY_SIZE);
+		auto *reply = QNetworkAccessManager::createRequest(op, limitedReq, data);
+		reply->setReadBufferSize(MAX_REPLY_SIZE + 1);
+		QObject::connect(reply, &QNetworkReply::metaDataChanged, reply, [reply]() {
+			if(reply->header(QNetworkRequest::ContentLengthHeader).toLongLong() > MAX_REPLY_SIZE)
+				reply->abort();
+		});
+		QObject::connect(reply, &QNetworkReply::readyRead, reply, [reply]() {
+			if(reply->bytesAvailable() > MAX_REPLY_SIZE)
+				reply->abort();
+		});
+		QObject::connect(reply, &QNetworkReply::downloadProgress, reply, [reply](qint64 received, qint64 total) {
+			if(received > MAX_REPLY_SIZE || total > MAX_REPLY_SIZE)
+				reply->abort();
+		});
+		return reply;
+	}
+};
+
 class CheckConnection
 {
 public:

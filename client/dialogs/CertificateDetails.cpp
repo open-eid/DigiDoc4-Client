@@ -117,6 +117,15 @@ CertificateDetails::CertificateDetails(const SslCertificate &cert, QWidget *pare
 	if(QStringList policies = cert.policies(); !policies.isEmpty())
 		addItem(tr("Certificate policies"), policies.join(QStringLiteral(", ")));
 	addItem(tr("Authority key identifier"), cert.authorityKeyIdentifier().toHex(' ').toUpper());
+	if(QMultiHash<SslCertificate::AuthorityInfoAccess,QString> aia = cert.authorityInfoAccess(); !aia.isEmpty())
+	{
+		QStringList list;
+		for(const QString &url: aia.values(SslCertificate::ad_OCSP))
+			list.append(QStringLiteral("OCSP: %1").arg(url));
+		for(const QString &url: aia.values(SslCertificate::ad_CAIssuers))
+			list.append(QStringLiteral("CA Issuers: %1").arg(url));
+		addItem(tr("Authority information access"), list.join(QStringLiteral(", ")), list.join('\n'));
+	}
 	addItem(tr("Subject key identifier"), cert.subjectKeyIdentifier().toHex(' ').toUpper());
 	if(QStringList keyUsage = cert.keyUsage().values(); !keyUsage.isEmpty())
 		addItem(tr("Key usage"), keyUsage.join(QStringLiteral(", ")), keyUsage.join('\n'));

@@ -50,13 +50,6 @@ namespace {
 		return future.get();
 	}
 
-	template <typename Sender, typename Signal>
-	inline void waitForSignal(Sender *sender, Signal signal) {
-		QEventLoop l;
-		QObject::connect(sender, signal, &l, &QEventLoop::quit);
-		l.exec();
-	}
-
 	template <typename F, class... Args>
 	inline auto dispatchToMain(F&& function, Args&& ...args) {
 		QEventLoop l;
