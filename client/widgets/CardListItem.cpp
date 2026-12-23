@@ -44,6 +44,12 @@ void CardListItem::refresh()
 	}
 }
 
+void CardListItem::nextCheckState()
+{
+	if(!isChecked())
+		QAbstractButton::nextCheckState();
+}
+
 void CardListItem::paintEvent(QPaintEvent*)
 {
 	QStyleOptionButton opt;

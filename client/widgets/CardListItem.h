@@ -25,6 +25,7 @@ signals:
 	void selected(const TokenData &token);
 
 protected:
+	void nextCheckState() final;
 	void paintEvent(QPaintEvent *ev) final;
 	void changeEvent(QEvent *ev) final;
 
