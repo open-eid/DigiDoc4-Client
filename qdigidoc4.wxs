@@ -77,7 +77,10 @@
         <Component Id="Application4">
           <File Id="qdigidoc4.exe" Source="$(var.client_path)" KeyPath="yes">
             <Shortcut Id="ClientStartMenu4" Advertise="yes" Name="DigiDoc4" Icon="qdigidoc4.ico"
-              Directory="ProgramMenuFolder" WorkingDirectory="INSTALLFOLDER" />
+              Directory="ProgramMenuFolder" WorkingDirectory="INSTALLFOLDER">
+              <!-- Taskbar icon for DigiDoc4 started from the context menu with the package identity -->
+              <ShortcutProperty Key="System.AppUserModel.ID" Value="RiigiInfossteemiAmet.DigiDoc4ShellExt_$(var.appx_publisher_id)!DigiDoc4" />
+            </Shortcut>
           </File>
           <ProgId Id="qdigidoc4.document" Description="DigiDoc signed document" Icon="qdigidoc4.exe" IconIndex="1">
             <Extension Id="asice" ContentType="application/vnd.etsi.asic-e+zip">

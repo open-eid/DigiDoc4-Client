@@ -32,6 +32,15 @@ if(SIGNCERT)
         OUTPUT_STRIP_TRAILING_WHITESPACE
     )
 endif()
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS AppxPublisherId.ps1)
+execute_process(
+    COMMAND powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass
+        -File ${CMAKE_CURRENT_SOURCE_DIR}/AppxPublisherId.ps1 -Publisher "${APPX_PUBLISHER}"
+    OUTPUT_VARIABLE APPX_PUBLISHER_ID
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    COMMAND_ERROR_IS_FATAL ANY
+)
+set(APPX_PUBLISHER_ID ${APPX_PUBLISHER_ID} PARENT_SCOPE)
 configure_file(${CMAKE_SOURCE_DIR}/AppxManifest-ShellExt.xml.cmake ${CMAKE_BINARY_DIR}/AppxManifest-ShellExt.xml.in)
 file(GENERATE OUTPUT ${CMAKE_BINARY_DIR}/AppxManifest-ShellExt.xml INPUT ${CMAKE_BINARY_DIR}/AppxManifest-ShellExt.xml.in)
 set(SHELLEXT_MSIX_FILE "DigiDoc4Shell.msix")
