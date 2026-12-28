@@ -211,6 +211,7 @@ elseif(WIN32)
 		-d client_path=$<TARGET_FILE:${PROJECT_NAME}>
 		-d shellext_v2=$<TARGET_FILE:EsteidShellExtensionV2>
 		-d shellext_msix=${CMAKE_BINARY_DIR}/${SHELLEXT_MSIX_FILE}
+		-d appx_publisher_id=${APPX_PUBLISHER_ID}
 		-d assets_path=${CMAKE_SOURCE_DIR}/Assets
 		-d qt_suffix=$<$<CONFIG:Debug>:d>
 		${CMAKE_SOURCE_DIR}/${PROJECT_NAME}.wxs
