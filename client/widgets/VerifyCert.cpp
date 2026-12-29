@@ -35,8 +35,7 @@ VerifyCert::VerifyCert(QWidget *parent)
 		emit changePinClicked(cardData.pinLocked(pinType) ? QSmartCard::ActivateWithPuk : QSmartCard::ChangeWithPuk);
 	});
 	connect(ui->details, &QToolButton::clicked, this, [this] {
-		CertificateDetails::showCertificate(c, this,
-			pinType == QSmartCardData::Pin1Type ? QStringLiteral("-auth") : QStringLiteral("-sign"));
+		CertificateDetails::showCertificate(c, this);
 	});
 	connect(ui->checkCert, &QToolButton::clicked, this, [this] {
 		auto *dlg = WarningDialog::create(this);

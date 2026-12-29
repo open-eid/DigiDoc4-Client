@@ -401,6 +401,10 @@
         <translation>Võtme kasutusala</translation>
     </message>
     <message>
+        <source>Failed to show certificate</source>
+        <translation>Sertifikaadi kuvamine ebaõnnestus</translation>
+    </message>
+    <message>
         <source>Certificates (*.cer *.crt *.pem)</source>
         <translation>Sertifikaadid (*.cer *.crt *.pem)</translation>
     </message>

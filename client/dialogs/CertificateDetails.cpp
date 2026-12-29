@@ -28,7 +28,7 @@ CertificateDetails::CertificateDetails(const SslCertificate &cert, QWidget *pare
 	Ui::CertificateDetails ui;
 	ui.setupUi(this);
 	setAttribute(Qt::WA_DeleteOnClose);
-#ifdef Q_OS_MAC
+#ifdef Q_OS_MACOS
 	setWindowFlags(Qt::Dialog | Qt::FramelessWindowHint | Qt::Sheet);
 #else
 	setWindowFlags(Qt::Dialog | Qt::CustomizeWindowHint);
@@ -125,21 +125,31 @@ CertificateDetails::CertificateDetails(const SslCertificate &cert, QWidget *pare
 	ui.tblDetails->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
 }
 
-#ifndef Q_OS_MAC
-void CertificateDetails::showCertificate(const QSslCertificate &cert, QWidget *parent, const QString &suffix)
+#ifndef Q_OS_MACOS
+void CertificateDetails::showCertificate(const QSslCertificate &cert, QWidget *parent)
 {
 #ifdef Q_OS_UNIX
 	(new CertificateDetails(cert, parent))->open();
 #else
-	Q_UNUSED(suffix);
 	QByteArray der = cert.toDer();
 	if(auto ctx = make_unique_ptr<CertFreeCertificateContext>(CertCreateCertificateContext(
 		X509_ASN_ENCODING, LPBYTE(der.constData()), DWORD(der.size()))))
 	{
+		// Esc and the title-bar close button also return FALSE.
 		CryptUIDlgViewContext(CERT_STORE_CERTIFICATE_CONTEXT, ctx.get(),
 			parent && parent->window() ? HWND(parent->window()->winId()) : nullptr,
 			nullptr, 0, nullptr);
 	}
+	else
+		showError(parent, qt_error_string());
 #endif
 }
 #endif
+
+void CertificateDetails::showError(QWidget *parent, const QString &details)
+{
+	WarningDialog::create(parent)
+		->withTitle(tr("Failed to show certificate"))
+		->withDetails(details)
+		->open();
+}

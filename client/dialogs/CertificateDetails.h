@@ -15,5 +15,8 @@ class CertificateDetails final : public QDialog
 public:
 	explicit CertificateDetails(const SslCertificate &c, QWidget *parent = nullptr);
 
-	static void showCertificate(const QSslCertificate &cert, QWidget *parent, const QString &suffix = {});
+	static void showCertificate(const QSslCertificate &cert, QWidget *parent);
+
+private:
+	static void showError(QWidget *parent, const QString &details);
 };
