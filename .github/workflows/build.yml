@@ -105,7 +105,7 @@ jobs:
         echo 'path-exclude=/usr/share/man/*'      >  /etc/dpkg/dpkg.cfg.d/99-nodocs
         echo 'path-exclude=/usr/share/doc/*'      >> /etc/dpkg/dpkg.cfg.d/99-nodocs
         echo 'path-exclude=/usr/share/doc-base/*' >> /etc/dpkg/dpkg.cfg.d/99-nodocs
-        apt update -qq && apt install --no-install-recommends -y git lsb-release build-essential devscripts debhelper pkg-config lintian ${UBUNTU_DEPS}
+        apt update -qq && apt install --no-install-recommends -y git lsb-release build-essential devscripts debhelper pkgconf lintian ${UBUNTU_DEPS}
     - name: Install gcc 12
       if: matrix.container == '22.04'
       run: |

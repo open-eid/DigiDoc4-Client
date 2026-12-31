@@ -43,6 +43,8 @@ def download_tsl_file(url, output_path, filename):
                 time.sleep(sleep_time)
             else:
                 print("All retry attempts failed.")
+                print(f"To build without network access, place the TSL files in {os.path.dirname(os.path.abspath(__file__))} and rerun the CMake configuration, "
+                      "see https://github.com/open-eid/DigiDoc4-Client#building-without-network-access")
                 sys.exit(1)
         except IOError as e:
             print(f"Error saving TSL list {output_file}: {e}")

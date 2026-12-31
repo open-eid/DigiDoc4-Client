@@ -1,3 +1,9 @@
+DigiDoc4 version [4.11.2](https://github.com/open-eid/DigiDoc4-Client/releases/tag/v4.11.2) release notes
+--------------------------------------
+- digidocpp library security updates
+
+[Full Changelog](https://github.com/open-eid/DigiDoc4-Client/compare/v4.11.1...v4.11.2)
+
 DigiDoc4 version [4.11.1](https://github.com/open-eid/DigiDoc4-Client/releases/tag/v4.11.1) release notes
 --------------------------------------
 - Code, Text and translation improvements and updates
